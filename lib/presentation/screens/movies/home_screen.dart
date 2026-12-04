@@ -14,7 +14,7 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Center(child: _HomeView()),
-      bottomNavigationBar: CustomBottomNavigation(),
+      bottomNavigationBar: const CustomBottomNavigation(currentIndex: 0),
     );
   }
 }
@@ -41,8 +41,8 @@ class _HomeViewState extends ConsumerState<_HomeView> {
   Widget build(BuildContext context) {
     final initialLoading = ref.watch(initialLoadingProvider);
 
-    if(initialLoading){
-      return FullScreenLoader();
+    if (initialLoading) {
+      return const FullScreenLoader();
     }
 
     final nowPlayingMovies = ref.watch(nowPlayingMoviesProvider);
@@ -62,20 +62,19 @@ class _HomeViewState extends ConsumerState<_HomeView> {
           delegate: SliverChildBuilderDelegate((context, index) {
             return Column(
               children: [
-                //CustomAppbar(),
                 MoviesSlideshow(movies: slideShowMovies),
                 MovieHorizontalListview(
                   movies: nowPlayingMovies,
-                  title: 'En Cines',
-                  subtitle: 'Viernes 23',
+                  title: 'En cines',
+                  subtitle: 'En cartelera',
                   loadNextPage: () {
                     ref.read(nowPlayingMoviesProvider.notifier).loadNextPage();
                   },
                 ),
                 MovieHorizontalListview(
                   movies: upcomingMovies,
-                  title: 'Proximamente',
-                  subtitle: 'En este mes',
+                  title: 'Próximamente',
+                  subtitle: 'Estrenos',
                   loadNextPage: () {
                     ref.read(upcomingMoviesProvider.notifier).loadNextPage();
                   },
@@ -83,15 +82,14 @@ class _HomeViewState extends ConsumerState<_HomeView> {
                 MovieHorizontalListview(
                   movies: popularMovies,
                   title: 'Populares',
-                  //subtitle: 'Viernes 23',
                   loadNextPage: () {
                     ref.read(popularMoviesProvider.notifier).loadNextPage();
                   },
                 ),
                 MovieHorizontalListview(
                   movies: topRatedMovies,
-                  title: 'Mejor Calificadas',
-                  subtitle: 'Desde Siempre',
+                  title: 'Mejor calificadas',
+                  subtitle: 'De todos los tiempos',
                   loadNextPage: () {
                     ref.read(topRatedMoviesProvider.notifier).loadNextPage();
                   },
