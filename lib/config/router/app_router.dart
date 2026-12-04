@@ -7,7 +7,25 @@ final appRouter = GoRouter(
     GoRoute(
       path: '/',
       name: HomeScreen.name,
-      builder: (context, state) => HomeScreen(),
+      builder: (context, state) => const HomeScreen(),
+    ),
+    GoRoute(
+      path: '/categories',
+      name: CategoriesScreen.name,
+      builder: (context, state) => const CategoriesScreen(),
+    ),
+    GoRoute(
+      path: '/category/:id',
+      name: 'category-movies',
+      builder: (context, state) {
+        final genreId = int.tryParse(state.pathParameters['id'] ?? '') ?? 0;
+        return CategoryMoviesScreen(genreId: genreId);
+      },
+    ),
+    GoRoute(
+      path: '/favorites',
+      name: FavoritesScreen.name,
+      builder: (context, state) => const FavoritesScreen(),
     ),
     GoRoute(
       path: '/movie/:id',
