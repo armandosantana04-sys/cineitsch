@@ -10,10 +10,13 @@ class CustomBottomNavigation extends StatelessWidget {
     switch (index) {
       case 0:
         context.go('/');
+        break;
       case 1:
         context.go('/categories');
+        break;
       case 2:
         context.go('/favorites');
+        break;
     }
   }
 
