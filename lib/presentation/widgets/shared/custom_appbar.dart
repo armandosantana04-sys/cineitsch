@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class CustomAppbar extends StatelessWidget {
   const CustomAppbar({super.key});
@@ -40,7 +41,11 @@ class CustomAppbar extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
-              const Icon(Icons.search_rounded, size: 26),
+              IconButton(
+                tooltip: 'Mi cuenta',
+                onPressed: () => context.push('/profile'),
+                icon: const Icon(Icons.account_circle_outlined, size: 26),
+              ),
             ],
           ),
         ),
