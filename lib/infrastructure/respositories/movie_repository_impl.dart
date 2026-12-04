@@ -28,6 +28,11 @@ class MovieRepositoryImpl extends MoviesRepository {
   }
 
   @override
+  Future<List<Movie>> getMoviesByGenre(int genreId, {int page = 1}) {
+    return datasource.getMoviesByGenre(genreId, page: page);
+  }
+
+  @override
   Future<Movie> getMovieById(String id) {
     return datasource.getMovieById(id);
   }
