@@ -1,8 +1,42 @@
+import 'dart:async';
+
 import 'package:e301_cinemapedia/presentation/screens/screens.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
+
+class _AuthRefreshListenable extends ChangeNotifier {
+  late final StreamSubscription<User?> _subscription;
+
+  _AuthRefreshListenable() {
+    _subscription = FirebaseAuth.instance.authStateChanges().listen((_) {
+      notifyListeners();
+    });
+  }
+
+  @override
+  void dispose() {
+    _subscription.cancel();
+    super.dispose();
+  }
+}
+
+final _authRefreshListenable = _AuthRefreshListenable();
 
 final appRouter = GoRouter(
   initialLocation: '/auth',
+  refreshListenable: _authRefreshListenable,
+  redirect: (context, state) {
+    final isPublicRoute = state.matchedLocation == '/auth' ||
+        state.matchedLocation == '/login' ||
+        state.matchedLocation == '/register';
+    final isSignedIn = FirebaseAuth.instance.currentUser != null;
+
+    if (!isSignedIn && !isPublicRoute) return '/auth';
+    if (isSignedIn && isPublicRoute) return '/';
+
+    return null;
+  },
   routes: [
     GoRoute(
       path: '/auth',
