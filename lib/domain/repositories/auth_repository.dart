@@ -1,7 +1,7 @@
-import 'package:firebase_auth/firebase_auth.dart';
+import 'package:e301_cinemapedia/domain/entities/auth_user.dart';
 
 abstract class AuthRepository {
-  Stream<User?> get authStateChanges;
+  Stream<AuthUser?> get authStateChanges;
 
   Future<void> signIn({
     required String email,
