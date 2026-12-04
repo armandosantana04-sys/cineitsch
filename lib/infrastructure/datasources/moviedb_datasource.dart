@@ -12,7 +12,7 @@ class MoviedbDatasource extends MoviesDatasource {
       baseUrl: 'https://api.themoviedb.org/3',
       queryParameters: {
         'api_key': Environment.theMovieDbKey,
-        'lenguage': 'es-MX',
+        'language': 'es-MX',
       },
     ),
   );
@@ -23,7 +23,6 @@ class MoviedbDatasource extends MoviesDatasource {
       '/movie/now_playing',
       queryParameters: {'page': page},
     );
-
     return _jsonToMovies(response.data);
   }
 
@@ -33,7 +32,6 @@ class MoviedbDatasource extends MoviesDatasource {
       '/movie/popular',
       queryParameters: {'page': page},
     );
-
     return _jsonToMovies(response.data);
   }
 
@@ -43,7 +41,6 @@ class MoviedbDatasource extends MoviesDatasource {
       '/movie/top_rated',
       queryParameters: {'page': page},
     );
-
     return _jsonToMovies(response.data);
   }
 
@@ -53,30 +50,38 @@ class MoviedbDatasource extends MoviesDatasource {
       '/movie/upcoming',
       queryParameters: {'page': page},
     );
+    return _jsonToMovies(response.data);
+  }
 
+  @override
+  Future<List<Movie>> getMoviesByGenre(int genreId, {int page = 1}) async {
+    final response = await dio.get(
+      '/discover/movie',
+      queryParameters: {
+        'with_genres': genreId,
+        'sort_by': 'popularity.desc',
+        'page': page,
+      },
+    );
     return _jsonToMovies(response.data);
   }
 
   List<Movie> _jsonToMovies(Map<String, dynamic> json) {
     final movieDBResponse = MovieDbResponse.fromJson(json);
-
-    final List<Movie> movies = movieDBResponse.results
-        .where((moviedb) => moviedb.posterPath != 'no-poster')
-        .map((moviedb) => MovieMapper.movieDbToEntity(moviedb))
+    return movieDBResponse.results
+        .where((movie) => movie.posterPath != 'no-poster')
+        .map(MovieMapper.movieDbToEntity)
         .toList();
-    return movies;
   }
 
   @override
   Future<Movie> getMovieById(String id) async {
     final response = await dio.get('/movie/$id');
-    if (response.statusCode != 200)
-      throw Exception('Movie with id: $id not found!!');
+    if (response.statusCode != 200) {
+      throw Exception('Movie with id: $id not found');
+    }
 
     final movieDetails = MovieDetails.fromJson(response.data);
-
-    final movie = MovieMapper.movieDetailsToEntity(movieDetails);
-
-    return movie;
+    return MovieMapper.movieDetailsToEntity(movieDetails);
   }
 }
