@@ -2,8 +2,28 @@ import 'package:e301_cinemapedia/presentation/screens/screens.dart';
 import 'package:go_router/go_router.dart';
 
 final appRouter = GoRouter(
-  initialLocation: '/',
+  initialLocation: '/auth',
   routes: [
+    GoRoute(
+      path: '/auth',
+      name: AuthGateScreen.name,
+      builder: (context, state) => const AuthGateScreen(),
+    ),
+    GoRoute(
+      path: '/login',
+      name: 'login-screen',
+      builder: (context, state) => const LoginScreen(),
+    ),
+    GoRoute(
+      path: '/register',
+      name: 'register-screen',
+      builder: (context, state) => const RegisterScreen(),
+    ),
+    GoRoute(
+      path: '/profile',
+      name: ProfileScreen.name,
+      builder: (context, state) => const ProfileScreen(),
+    ),
     GoRoute(
       path: '/',
       name: HomeScreen.name,
