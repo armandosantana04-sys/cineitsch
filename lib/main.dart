@@ -1,14 +1,20 @@
 import 'package:e301_cinemapedia/config/router/app_router.dart';
 import 'package:e301_cinemapedia/config/theme/app_theme.dart';
+import 'package:e301_cinemapedia/firebase_options.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 Future<void> main() async {
-  await dotenv.load(fileName: ".env"); 
-  runApp(
-    ProviderScope(child: MainApp())
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
   );
+  await dotenv.load(fileName: '.env');
+
+  runApp(const ProviderScope(child: MainApp()));
 }
 
 class MainApp extends StatelessWidget {
