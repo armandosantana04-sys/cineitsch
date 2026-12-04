@@ -1,6 +1,6 @@
+import 'package:e301_cinemapedia/domain/entities/auth_user.dart';
 import 'package:e301_cinemapedia/domain/repositories/auth_repository.dart';
 import 'package:e301_cinemapedia/infrastructure/datasources/firebase_auth_datasource.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
   AuthRepositoryImpl(this._datasource);
@@ -8,7 +8,7 @@ class AuthRepositoryImpl implements AuthRepository {
   final FirebaseAuthDatasource _datasource;
 
   @override
-  Stream<User?> get authStateChanges => _datasource.authStateChanges;
+  Stream<AuthUser?> get authStateChanges => _datasource.authStateChanges;
 
   @override
   Future<void> signIn({
