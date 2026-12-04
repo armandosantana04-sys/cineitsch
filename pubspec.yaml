@@ -1,6 +1,6 @@
 name: e301_cinemapedia
 description: "A new Flutter project."
-publish_to: "none"
+publish_to: 'none'
 version: 0.1.0+1
 
 environment:
@@ -10,6 +10,8 @@ dependencies:
   animate_do: ^5.1.0
   card_swiper: ^3.0.1
   dio: ^5.11.1
+  firebase_auth: ^7.1.0
+  firebase_core: ^5.2.0
   flutter:
     sdk: flutter
   flutter_dotenv: ^6.0.1
