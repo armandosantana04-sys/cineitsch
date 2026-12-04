@@ -3,3 +3,7 @@ export 'package:e301_cinemapedia/presentation/screens/movies/home_screen.dart';
 export 'package:e301_cinemapedia/presentation/screens/movies/categories_screen.dart';
 export 'package:e301_cinemapedia/presentation/screens/movies/category_movies_screen.dart';
 export 'package:e301_cinemapedia/presentation/screens/movies/favorites_screen.dart';
+export 'package:e301_cinemapedia/presentation/screens/auth/auth_gate_screen.dart';
+export 'package:e301_cinemapedia/presentation/screens/auth/login_screen.dart';
+export 'package:e301_cinemapedia/presentation/screens/auth/register_screen.dart';
+export 'package:e301_cinemapedia/presentation/screens/auth/profile_screen.dart';
