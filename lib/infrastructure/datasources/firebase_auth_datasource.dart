@@ -1,3 +1,4 @@
+import 'package:e301_cinemapedia/domain/entities/auth_user.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 class FirebaseAuthDatasource {
@@ -5,7 +6,19 @@ class FirebaseAuthDatasource {
 
   final FirebaseAuth _firebaseAuth;
 
-  Stream<User?> get authStateChanges => _firebaseAuth.authStateChanges();
+  Stream<AuthUser?> get authStateChanges {
+    return _firebaseAuth.authStateChanges().map(_mapUser);
+  }
+
+  AuthUser? _mapUser(User? user) {
+    if (user == null) return null;
+
+    return AuthUser(
+      uid: user.uid,
+      email: user.email ?? '',
+      displayName: user.displayName ?? '',
+    );
+  }
 
   Future<void> signIn({
     required String email,
