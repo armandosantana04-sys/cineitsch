@@ -3,15 +3,18 @@ import 'package:e301_cinemapedia/presentation/providers/actors/actors_repository
 import 'package:flutter_riverpod/legacy.dart';
 
 final actorsByMovieProvider =
-    StateNotifierProvider<ActorsByMovieNotifier, Map<String, List<Actor>>>((ref) {
-  final actorsRepository = ref.watch(actorsRepositoryProvider);
-  return ActorsByMovieNotifier(getActors: actorsRepository.getActorsByMovie);
-});
+    StateNotifierProvider<ActorsByMovieNotifier, Map<String, List<Actor>>>((
+      ref,
+    ) {
+      final actorsRepository = ref.watch(actorsRepositoryProvider);
+      return ActorsByMovieNotifier(
+        getActors: actorsRepository.getActorsByMovie,
+      );
+    });
 
 typedef GetActorsCallback = Future<List<Actor>> Function(String movieId);
 
-class ActorsByMovieNotifier
-    extends StateNotifier<Map<String, List<Actor>>> {
+class ActorsByMovieNotifier extends StateNotifier<Map<String, List<Actor>>> {
   final GetActorsCallback getActors;
 
   ActorsByMovieNotifier({required this.getActors}) : super({});

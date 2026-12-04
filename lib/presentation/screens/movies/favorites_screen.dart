@@ -12,10 +12,16 @@ class FavoritesScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final favorites = ref.watch(favoritesProvider);
+    final isLoading = ref.watch(favoritesLoadingProvider);
+    final error = ref.watch(favoritesErrorProvider);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Mis favoritos')),
-      body: favorites.isEmpty
+      body: isLoading
+          ? const Center(child: CircularProgressIndicator())
+          : error != null
+          ? Center(child: Text(error))
+          : favorites.isEmpty
           ? Center(
               child: Padding(
                 padding: const EdgeInsets.all(28),

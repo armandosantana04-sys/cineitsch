@@ -108,18 +108,37 @@ class _MovieDetail extends ConsumerWidget {
                           tooltip: isFavorite
                               ? 'Quitar de favoritos'
                               : 'Agregar a favoritos',
-                          onPressed: () {
-                            ref.read(favoritesProvider.notifier).toggleFavorite(movie);
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(
-                                  isFavorite
-                                      ? 'Se quitó de tus favoritos'
-                                      : 'Se agregó a tus favoritos',
+
+                          onPressed: () async {
+                            try {
+                              await ref
+                                  .read(favoritesProvider.notifier)
+                                  .toggleFavorite(movie);
+
+                              if (!context.mounted) return;
+
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    isFavorite
+                                        ? 'Se quitó de tus favoritos'
+                                        : 'Se agregó a tus favoritos',
+                                  ),
+                                  duration: const Duration(seconds: 2),
                                 ),
-                                duration: const Duration(seconds: 2),
-                              ),
-                            );
+                              );
+                            } catch (e) {
+                              if (!context.mounted) return;
+
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text(
+                                    'No se pudo actualizar tus favoritos.',
+                                  ),
+                                  duration: Duration(seconds: 2),
+                                ),
+                              );
+                            }
                           },
                           icon: Icon(
                             isFavorite
@@ -212,11 +231,7 @@ class _ActorsByMovie extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: 5),
-                Text(
-                  actor.name,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
+                Text(actor.name, maxLines: 2, overflow: TextOverflow.ellipsis),
                 Text(
                   actor.character ?? '',
                   maxLines: 2,

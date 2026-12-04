@@ -25,8 +25,8 @@ class MoviesSlideshow extends StatelessWidget {
             color: color.secondary,
             activeColor: color.primary,
             size: 6,
-            activeSize: 9
-          )
+            activeSize: 9,
+          ),
         ),
         itemCount: movies.length,
         itemBuilder: (context, index) => _Slide(movie: movies[index]),

@@ -9,17 +9,18 @@ class AppTheme {
   static const Color textSecondary = Color(0xFF9AA3B2);
 
   ThemeData getTheme() {
-    final colorScheme = ColorScheme.fromSeed(
-      seedColor: accent,
-      brightness: Brightness.dark,
-      surface: surface,
-    ).copyWith(
-      primary: accent,
-      onPrimary: Colors.white,
-      secondary: const Color(0xFFFF4D57),
-      surface: surface,
-      onSurface: textPrimary,
-    );
+    final colorScheme =
+        ColorScheme.fromSeed(
+          seedColor: accent,
+          brightness: Brightness.dark,
+          surface: surface,
+        ).copyWith(
+          primary: accent,
+          onPrimary: Colors.white,
+          secondary: const Color(0xFFFF4D57),
+          surface: surface,
+          onSurface: textPrimary,
+        );
 
     return ThemeData(
       useMaterial3: true,
@@ -49,14 +50,8 @@ class AppTheme {
           fontWeight: FontWeight.w700,
           letterSpacing: -0.4,
         ),
-        titleLarge: TextStyle(
-          color: textPrimary,
-          fontWeight: FontWeight.w700,
-        ),
-        titleMedium: TextStyle(
-          color: textPrimary,
-          fontWeight: FontWeight.w600,
-        ),
+        titleLarge: TextStyle(color: textPrimary, fontWeight: FontWeight.w700),
+        titleMedium: TextStyle(color: textPrimary, fontWeight: FontWeight.w600),
         bodyLarge: TextStyle(color: textPrimary),
         bodyMedium: TextStyle(color: textSecondary),
         labelMedium: TextStyle(fontWeight: FontWeight.w600),

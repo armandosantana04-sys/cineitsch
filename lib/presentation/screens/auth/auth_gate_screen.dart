@@ -15,9 +15,8 @@ class AuthGateScreen extends ConsumerWidget {
 
     return authState.when(
       data: (user) => user == null ? const LoginScreen() : const HomeScreen(),
-      loading: () => const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      ),
+      loading: () =>
+          const Scaffold(body: Center(child: CircularProgressIndicator())),
       error: (error, stackTrace) => Scaffold(
         body: Center(
           child: Padding(

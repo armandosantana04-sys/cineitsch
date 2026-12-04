@@ -35,7 +35,8 @@ class CategoryMoviesScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: 12),
                 FilledButton(
-                  onPressed: () => ref.invalidate(moviesByGenreProvider(genreId)),
+                  onPressed: () =>
+                      ref.invalidate(moviesByGenreProvider(genreId)),
                   child: const Text('Reintentar'),
                 ),
               ],
@@ -43,7 +44,9 @@ class CategoryMoviesScreen extends ConsumerWidget {
           ),
         ),
         data: (movies) => movies.isEmpty
-            ? const Center(child: Text('No encontramos películas en esta categoría.'))
+            ? const Center(
+                child: Text('No encontramos películas en esta categoría.'),
+              )
             : GridView.builder(
                 padding: const EdgeInsets.all(16),
                 itemCount: movies.length,

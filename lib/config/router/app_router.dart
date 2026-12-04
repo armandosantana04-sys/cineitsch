@@ -27,7 +27,8 @@ final appRouter = GoRouter(
   initialLocation: '/auth',
   refreshListenable: _authRefreshListenable,
   redirect: (context, state) {
-    final isPublicRoute = state.matchedLocation == '/auth' ||
+    final isPublicRoute =
+        state.matchedLocation == '/auth' ||
         state.matchedLocation == '/login' ||
         state.matchedLocation == '/register';
     final isSignedIn = FirebaseAuth.instance.currentUser != null;

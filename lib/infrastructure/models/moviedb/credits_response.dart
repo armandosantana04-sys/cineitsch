@@ -3,11 +3,7 @@ class CreditsResponse {
   final List<Cast> cast;
   final List<Cast> crew;
 
-  CreditsResponse({
-    required this.id,
-    required this.cast,
-    required this.crew,
-  });
+  CreditsResponse({required this.id, required this.cast, required this.crew});
 
   factory CreditsResponse.fromJson(Map<String, dynamic> json) =>
       CreditsResponse(
@@ -51,19 +47,19 @@ class Cast {
   });
 
   factory Cast.fromJson(Map<String, dynamic> json) => Cast(
-        adult: json["adult"] ?? false,
-        gender: json["gender"] ?? 0,
-        id: json["id"],
-        knownForDepartment: json["known_for_department"] ?? '',
-        name: json["name"] ?? '',
-        originalName: json["original_name"] ?? '',
-        popularity: (json["popularity"] ?? 0).toDouble(),
-        profilePath: json["profile_path"],
-        castId: json["cast_id"],
-        character: json["character"],
-        creditId: json["credit_id"] ?? '',
-        order: json["order"],
-        department: json["department"],
-        job: json["job"],
-      );
+    adult: json["adult"] ?? false,
+    gender: json["gender"] ?? 0,
+    id: json["id"],
+    knownForDepartment: json["known_for_department"] ?? '',
+    name: json["name"] ?? '',
+    originalName: json["original_name"] ?? '',
+    popularity: (json["popularity"] ?? 0).toDouble(),
+    profilePath: json["profile_path"],
+    castId: json["cast_id"],
+    character: json["character"],
+    creditId: json["credit_id"] ?? '',
+    order: json["order"],
+    department: json["department"],
+    job: json["job"],
+  );
 }

@@ -3,10 +3,7 @@ import 'package:e301_cinemapedia/domain/entities/auth_user.dart';
 abstract class AuthRepository {
   Stream<AuthUser?> get authStateChanges;
 
-  Future<void> signIn({
-    required String email,
-    required String password,
-  });
+  Future<void> signIn({required String email, required String password});
 
   Future<void> register({
     required String name,

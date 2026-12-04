@@ -35,7 +35,9 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     setState(() => _isLoading = true);
 
     try {
-      await ref.read(authRepositoryProvider).register(
+      await ref
+          .read(authRepositoryProvider)
+          .register(
             name: _nameController.text,
             email: _emailController.text,
             password: _passwordController.text,
@@ -96,14 +98,19 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                           color: colors.primary,
                           borderRadius: BorderRadius.circular(18),
                         ),
-                        child: const Icon(Icons.movie_creation_outlined,
-                            color: Colors.white, size: 34),
+                        child: const Icon(
+                          Icons.movie_creation_outlined,
+                          color: Colors.white,
+                          size: 34,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 22),
-                    Text('Únete a CineItsch',
-                        textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.headlineSmall),
+                    Text(
+                      'Únete a CineItsch',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.headlineSmall,
+                    ),
                     const SizedBox(height: 8),
                     Text(
                       'Crea tu cuenta para guardar tus películas y descubrir nuevas historias.',
@@ -116,7 +123,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                       textCapitalization: TextCapitalization.words,
                       textInputAction: TextInputAction.next,
                       decoration: _decoration('Nombre', Icons.person_outline),
-                      validator: (value) => value == null || value.trim().length < 2
+                      validator: (value) =>
+                          value == null || value.trim().length < 2
                           ? 'Escribe tu nombre.'
                           : null,
                     ),
@@ -125,10 +133,15 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                       controller: _emailController,
                       keyboardType: TextInputType.emailAddress,
                       textInputAction: TextInputAction.next,
-                      decoration: _decoration('Correo electrónico', Icons.email_outlined),
+                      decoration: _decoration(
+                        'Correo electrónico',
+                        Icons.email_outlined,
+                      ),
                       validator: (value) {
-                        if (value == null || value.trim().isEmpty) return 'Ingresa tu correo.';
-                        if (!value.contains('@')) return 'Ingresa un correo válido.';
+                        if (value == null || value.trim().isEmpty)
+                          return 'Ingresa tu correo.';
+                        if (!value.contains('@'))
+                          return 'Ingresa un correo válido.';
                         return null;
                       },
                     ),
@@ -137,12 +150,19 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                       controller: _passwordController,
                       obscureText: _obscurePassword,
                       textInputAction: TextInputAction.next,
-                      decoration: _decoration('Contraseña', Icons.lock_outline).copyWith(
-                        suffixIcon: IconButton(
-                          onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
-                          icon: Icon(_obscurePassword ? Icons.visibility_outlined : Icons.visibility_off_outlined),
-                        ),
-                      ),
+                      decoration: _decoration('Contraseña', Icons.lock_outline)
+                          .copyWith(
+                            suffixIcon: IconButton(
+                              onPressed: () => setState(
+                                () => _obscurePassword = !_obscurePassword,
+                              ),
+                              icon: Icon(
+                                _obscurePassword
+                                    ? Icons.visibility_outlined
+                                    : Icons.visibility_off_outlined,
+                              ),
+                            ),
+                          ),
                       validator: (value) => value == null || value.length < 6
                           ? 'Usa al menos 6 caracteres.'
                           : null,
@@ -153,7 +173,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                       obscureText: _obscurePassword,
                       textInputAction: TextInputAction.done,
                       onFieldSubmitted: (_) => _register(),
-                      decoration: _decoration('Confirmar contraseña', Icons.lock_reset_outlined),
+                      decoration: _decoration(
+                        'Confirmar contraseña',
+                        Icons.lock_reset_outlined,
+                      ),
                       validator: (value) => value != _passwordController.text
                           ? 'Las contraseñas no coinciden.'
                           : null,
@@ -167,7 +190,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                             ? const SizedBox(
                                 width: 22,
                                 height: 22,
-                                child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: Colors.white,
+                                ),
                               )
                             : const Text('Crear cuenta'),
                       ),

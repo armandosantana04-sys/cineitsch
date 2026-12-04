@@ -31,7 +31,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     setState(() => _isLoading = true);
 
     try {
-      await ref.read(authRepositoryProvider).signIn(
+      await ref
+          .read(authRepositoryProvider)
+          .signIn(
             email: _emailController.text,
             password: _passwordController.text,
           );
@@ -48,7 +50,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   Future<void> _resetPassword() async {
     final email = _emailController.text.trim();
     if (email.isEmpty || !email.contains('@')) {
-      _showMessage('Escribe tu correo para enviarte el enlace de recuperación.');
+      _showMessage(
+        'Escribe tu correo para enviarte el enlace de recuperación.',
+      );
       return;
     }
 
@@ -122,7 +126,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     Text(
                       'CineItsch',
                       textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                      style: Theme.of(context).textTheme.headlineMedium
+                          ?.copyWith(
                             fontWeight: FontWeight.w900,
                             letterSpacing: -1,
                           ),
@@ -134,21 +139,33 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                     const SizedBox(height: 42),
-                    Text('Bienvenido de nuevo',
-                        style: Theme.of(context).textTheme.headlineSmall),
+                    Text(
+                      'Bienvenido de nuevo',
+                      style: Theme.of(context).textTheme.headlineSmall,
+                    ),
                     const SizedBox(height: 8),
-                    Text('Inicia sesión para continuar.',
-                        style: Theme.of(context).textTheme.bodyMedium),
+                    Text(
+                      'Inicia sesión para continuar.',
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
                     const SizedBox(height: 24),
                     TextFormField(
                       controller: _emailController,
                       keyboardType: TextInputType.emailAddress,
                       textInputAction: TextInputAction.next,
-                      autofillHints: const [AutofillHints.username, AutofillHints.email],
-                      decoration: _inputDecoration('Correo electrónico', Icons.email_outlined),
+                      autofillHints: const [
+                        AutofillHints.username,
+                        AutofillHints.email,
+                      ],
+                      decoration: _inputDecoration(
+                        'Correo electrónico',
+                        Icons.email_outlined,
+                      ),
                       validator: (value) {
-                        if (value == null || value.trim().isEmpty) return 'Ingresa tu correo.';
-                        if (!value.contains('@')) return 'Ingresa un correo válido.';
+                        if (value == null || value.trim().isEmpty)
+                          return 'Ingresa tu correo.';
+                        if (!value.contains('@'))
+                          return 'Ingresa un correo válido.';
                         return null;
                       },
                     ),
@@ -159,12 +176,22 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       textInputAction: TextInputAction.done,
                       onFieldSubmitted: (_) => _signIn(),
                       autofillHints: const [AutofillHints.password],
-                      decoration: _inputDecoration('Contraseña', Icons.lock_outline).copyWith(
-                        suffixIcon: IconButton(
-                          onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
-                          icon: Icon(_obscurePassword ? Icons.visibility_outlined : Icons.visibility_off_outlined),
-                        ),
-                      ),
+                      decoration:
+                          _inputDecoration(
+                            'Contraseña',
+                            Icons.lock_outline,
+                          ).copyWith(
+                            suffixIcon: IconButton(
+                              onPressed: () => setState(
+                                () => _obscurePassword = !_obscurePassword,
+                              ),
+                              icon: Icon(
+                                _obscurePassword
+                                    ? Icons.visibility_outlined
+                                    : Icons.visibility_off_outlined,
+                              ),
+                            ),
+                          ),
                       validator: (value) => value == null || value.isEmpty
                           ? 'Ingresa tu contraseña.'
                           : null,
@@ -185,7 +212,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             ? const SizedBox(
                                 width: 22,
                                 height: 22,
-                                child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: Colors.white,
+                                ),
                               )
                             : const Text('Iniciar sesión'),
                       ),
@@ -194,8 +224,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text('¿No tienes una cuenta? ',
-                            style: Theme.of(context).textTheme.bodyMedium),
+                        Text(
+                          '¿No tienes una cuenta? ',
+                          style: Theme.of(context).textTheme.bodyMedium,
+                        ),
                         TextButton(
                           onPressed: () => context.push('/register'),
                           child: const Text('Regístrate'),

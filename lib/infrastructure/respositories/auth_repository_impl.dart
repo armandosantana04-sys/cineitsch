@@ -11,10 +11,7 @@ class AuthRepositoryImpl implements AuthRepository {
   Stream<AuthUser?> get authStateChanges => _datasource.authStateChanges;
 
   @override
-  Future<void> signIn({
-    required String email,
-    required String password,
-  }) {
+  Future<void> signIn({required String email, required String password}) {
     return _datasource.signIn(email: email, password: password);
   }
 
@@ -24,11 +21,7 @@ class AuthRepositoryImpl implements AuthRepository {
     required String email,
     required String password,
   }) {
-    return _datasource.register(
-      name: name,
-      email: email,
-      password: password,
-    );
+    return _datasource.register(name: name, email: email, password: password);
   }
 
   @override

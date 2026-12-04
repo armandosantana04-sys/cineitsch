@@ -16,7 +16,8 @@ class ProfileScreen extends ConsumerWidget {
       appBar: AppBar(title: const Text('Mi cuenta')),
       body: authState.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, __) => const Center(child: Text('No se pudo cargar la cuenta.')),
+        error: (_, __) =>
+            const Center(child: Text('No se pudo cargar la cuenta.')),
         data: (user) => Center(
           child: Padding(
             padding: const EdgeInsets.all(28),
@@ -26,7 +27,11 @@ class ProfileScreen extends ConsumerWidget {
                 CircleAvatar(
                   radius: 42,
                   backgroundColor: Theme.of(context).colorScheme.primary,
-                  child: const Icon(Icons.person_rounded, size: 44, color: Colors.white),
+                  child: const Icon(
+                    Icons.person_rounded,
+                    size: 44,
+                    color: Colors.white,
+                  ),
                 ),
                 const SizedBox(height: 20),
                 Text(
@@ -36,7 +41,10 @@ class ProfileScreen extends ConsumerWidget {
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 const SizedBox(height: 8),
-                Text(user?.email ?? '', style: Theme.of(context).textTheme.bodyMedium),
+                Text(
+                  user?.email ?? '',
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
                 const SizedBox(height: 32),
                 SizedBox(
                   width: double.infinity,
