@@ -1,6 +1,7 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:e301_cinemapedia/domain/entities/movie.dart';
 import 'package:e301_cinemapedia/presentation/providers/actors/actors_by_movie_provider.dart';
+import 'package:e301_cinemapedia/presentation/providers/favorites/favorites_provider.dart';
 import 'package:e301_cinemapedia/presentation/providers/movies/movie_info_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -20,7 +21,6 @@ class MovieScreenState extends ConsumerState<MovieScreen> {
   @override
   void initState() {
     super.initState();
-
     ref.read(movieInfoProvider.notifier).loadMovie(widget.movieId);
     ref.read(actorsByMovieProvider.notifier).loadActors(widget.movieId);
   }
@@ -34,6 +34,7 @@ class MovieScreenState extends ConsumerState<MovieScreen> {
         body: Center(child: CircularProgressIndicator(strokeWidth: 2)),
       );
     }
+
     return Scaffold(
       body: CustomScrollView(
         physics: const ClampingScrollPhysics(),
@@ -51,15 +52,20 @@ class MovieScreenState extends ConsumerState<MovieScreen> {
   }
 }
 
-class _MovieDetail extends StatelessWidget {
+class _MovieDetail extends ConsumerWidget {
   final Movie movie;
 
   const _MovieDetail({required this.movie});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final size = MediaQuery.of(context).size;
     final textStyle = Theme.of(context).textTheme;
+    final isFavorite = ref.watch(
+      favoritesProvider.select(
+        (favorites) => favorites.any((item) => item.id == movie.id),
+      ),
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -69,26 +75,62 @@ class _MovieDetail extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Imagen
               ClipRRect(
                 borderRadius: BorderRadius.circular(20),
                 child: Image.network(
                   movie.posterPath,
                   width: size.width * 0.3,
+                  errorBuilder: (_, __, ___) => Container(
+                    width: size.width * 0.3,
+                    height: 190,
+                    color: Theme.of(context).colorScheme.surface,
+                    child: const Icon(Icons.movie_outlined),
+                  ),
                 ),
               ),
               const SizedBox(width: 10),
-              // Detalles
-              SizedBox(
-                width: (size.width - 40) * 0.7,
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      movie.title,
-                      style: textStyle.titleLarge,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            movie.title,
+                            style: textStyle.titleLarge,
+                            maxLines: 3,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: isFavorite
+                              ? 'Quitar de favoritos'
+                              : 'Agregar a favoritos',
+                          onPressed: () {
+                            ref.read(favoritesProvider.notifier).toggleFavorite(movie);
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  isFavorite
+                                      ? 'Se quitó de tus favoritos'
+                                      : 'Se agregó a tus favoritos',
+                                ),
+                                duration: const Duration(seconds: 2),
+                              ),
+                            );
+                          },
+                          icon: Icon(
+                            isFavorite
+                                ? Icons.favorite_rounded
+                                : Icons.favorite_border_rounded,
+                            color: isFavorite
+                                ? Theme.of(context).colorScheme.primary
+                                : null,
+                          ),
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 10),
                     Text(movie.overview),
@@ -98,17 +140,16 @@ class _MovieDetail extends StatelessWidget {
             ],
           ),
         ),
-        // Géneros
         Padding(
           padding: const EdgeInsets.all(10.0),
           child: Wrap(
             children: [
               ...movie.genreIds.map(
-                (gender) => Container(
+                (genre) => Container(
                   margin: const EdgeInsets.only(right: 10),
                   child: Chip(
                     label: Text(
-                      gender,
+                      genre,
                       style: const TextStyle(color: Colors.black87),
                     ),
                   ),
@@ -117,7 +158,6 @@ class _MovieDetail extends StatelessWidget {
             ],
           ),
         ),
-        // Carrusel de Actores
         _ActorsByMovie(movieId: movie.id.toString()),
         const SizedBox(height: 50),
       ],
@@ -154,7 +194,6 @@ class _ActorsByMovie extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Foto del actor
                 FadeInRight(
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(20),
@@ -163,17 +202,21 @@ class _ActorsByMovie extends ConsumerWidget {
                       height: 180,
                       width: 135,
                       fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => Container(
+                        height: 180,
+                        width: 135,
+                        color: Theme.of(context).colorScheme.surface,
+                        child: const Icon(Icons.person_outline_rounded),
+                      ),
                     ),
                   ),
                 ),
                 const SizedBox(height: 5),
-                // Nombre completo
                 Text(
                   actor.name,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
-                // Personaje en la película
                 Text(
                   actor.character ?? '',
                   maxLines: 2,
@@ -214,7 +257,11 @@ class _CustomSliverAppBar extends StatelessWidget {
         background: Stack(
           children: [
             SizedBox.expand(
-              child: Image.network(movie.posterPath, fit: BoxFit.cover),
+              child: Image.network(
+                movie.backdropPath,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => Container(color: Colors.black),
+              ),
             ),
             const SizedBox.expand(
               child: DecoratedBox(
