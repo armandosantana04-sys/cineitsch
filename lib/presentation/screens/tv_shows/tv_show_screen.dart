@@ -1,6 +1,7 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:e301_cinemapedia/domain/entities/actor.dart';
 import 'package:e301_cinemapedia/domain/entities/tv_show.dart';
+import 'package:e301_cinemapedia/presentation/providers/favorites/tv_favorites_provider.dart';
 import 'package:e301_cinemapedia/presentation/providers/tv_shows/tv_show_cast_provider.dart';
 import 'package:e301_cinemapedia/presentation/providers/tv_shows/tv_show_info_provider.dart';
 import 'package:flutter/material.dart';
@@ -36,6 +37,10 @@ class _TvShowDetails extends ConsumerWidget {
     final size = MediaQuery.of(context).size;
     final textStyle = Theme.of(context).textTheme;
     final castAsync = ref.watch(tvShowCastProvider(tvShow.id.toString()));
+    final favoritesAsync = ref.watch(tvFavoritesProvider);
+    final isFavorite = favoritesAsync.valueOrNull
+            ?.any((favorite) => favorite.id == tvShow.id) ??
+        false;
 
     return Scaffold(
       body: CustomScrollView(
@@ -84,6 +89,60 @@ class _TvShowDetails extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(tvShow.name, style: textStyle.titleLarge),
+                      ),
+                      IconButton(
+                        tooltip: isFavorite
+                            ? 'Quitar de favoritos'
+                            : 'Agregar a favoritos',
+                        onPressed: favoritesAsync.isLoading
+                            ? null
+                            : () async {
+                                try {
+                                  final repository =
+                                      ref.read(tvFavoritesRepositoryProvider);
+                                  if (isFavorite) {
+                                    await repository.removeFavorite(tvShow.id);
+                                  } else {
+                                    await repository.addFavorite(tvShow);
+                                  }
+
+                                  if (!context.mounted) return;
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                      content: Text(
+                                        isFavorite
+                                            ? 'Se quitó de tus favoritos'
+                                            : 'Se agregó a tus favoritos',
+                                      ),
+                                      duration: const Duration(seconds: 2),
+                                    ),
+                                  );
+                                } catch (_) {
+                                  if (!context.mounted) return;
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                      content: Text(
+                                        'No se pudo actualizar tus favoritos.',
+                                      ),
+                                    ),
+                                  );
+                                }
+                              },
+                        icon: Icon(
+                          isFavorite
+                              ? Icons.favorite_rounded
+                              : Icons.favorite_border_rounded,
+                          color: isFavorite
+                              ? Theme.of(context).colorScheme.primary
+                              : null,
+                        ),
+                      ),
+                    ],
+                  ),
                   Row(
                     children: [
                       const Icon(Icons.star, color: Colors.amber),
