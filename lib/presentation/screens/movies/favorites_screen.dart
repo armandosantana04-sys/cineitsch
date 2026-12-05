@@ -18,7 +18,7 @@ class FavoritesScreen extends ConsumerWidget {
     final isLoading = ref.watch(favoritesLoadingProvider);
     final error = ref.watch(favoritesErrorProvider);
     final tvFavoritesAsync = ref.watch(tvFavoritesProvider);
-    final tvShows = tvFavoritesAsync.valueOrNull ?? [];
+    final tvShows = tvFavoritesAsync.value ?? [];
 
     return Scaffold(
       appBar: AppBar(title: const Text('Mis favoritos')),
