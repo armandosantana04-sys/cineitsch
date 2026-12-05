@@ -3,6 +3,7 @@ import 'package:e301_cinemapedia/domain/entities/movie.dart';
 import 'package:e301_cinemapedia/presentation/providers/actors/actors_by_movie_provider.dart';
 import 'package:e301_cinemapedia/presentation/providers/favorites/favorites_provider.dart';
 import 'package:e301_cinemapedia/presentation/providers/movies/movie_info_provider.dart';
+import 'package:e301_cinemapedia/presentation/widgets/shared/comments_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -178,7 +179,9 @@ class _MovieDetail extends ConsumerWidget {
           ),
         ),
         _ActorsByMovie(movieId: movie.id.toString()),
-        const SizedBox(height: 50),
+        const SizedBox(height: 28),
+        CommentsSection(mediaType: 'movie', mediaId: movie.id),
+        const SizedBox(height: 32),
       ],
     );
   }
