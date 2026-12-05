@@ -42,6 +42,11 @@ class CustomAppbar extends StatelessWidget {
                 ),
               ),
               IconButton(
+                tooltip: 'Buscar',
+                onPressed: () => context.push('/search'),
+                icon: const Icon(Icons.search_rounded, size: 26),
+              ),
+              IconButton(
                 tooltip: 'Mi cuenta',
                 onPressed: () => context.push('/profile'),
                 icon: const Icon(Icons.account_circle_outlined, size: 26),
