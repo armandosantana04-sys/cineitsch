@@ -77,6 +77,11 @@ final appRouter = GoRouter(
       builder: (context, state) => const SearchScreen(),
     ),
     GoRoute(
+      path: '/suggestions',
+      name: SuggestionsScreen.name,
+      builder: (context, state) => const SuggestionsScreen(),
+    ),
+    GoRoute(
       path: '/categories',
       name: CategoriesScreen.name,
       builder: (context, state) => const CategoriesScreen(),
