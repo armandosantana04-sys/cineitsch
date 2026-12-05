@@ -64,6 +64,11 @@ final appRouter = GoRouter(
       builder: (context, state) => const HomeScreen(),
     ),
     GoRoute(
+      path: '/search',
+      name: SearchScreen.name,
+      builder: (context, state) => const SearchScreen(),
+    ),
+    GoRoute(
       path: '/categories',
       name: CategoriesScreen.name,
       builder: (context, state) => const CategoriesScreen(),
