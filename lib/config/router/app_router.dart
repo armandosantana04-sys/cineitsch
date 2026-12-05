@@ -64,6 +64,14 @@ final appRouter = GoRouter(
       builder: (context, state) => const HomeScreen(),
     ),
     GoRoute(
+      path: '/actor/:id',
+      name: ActorScreen.name,
+      builder: (context, state) {
+        final actorId = int.tryParse(state.pathParameters['id'] ?? '') ?? 0;
+        return ActorScreen(actorId: actorId);
+      },
+    ),
+    GoRoute(
       path: '/search',
       name: SearchScreen.name,
       builder: (context, state) => const SearchScreen(),
