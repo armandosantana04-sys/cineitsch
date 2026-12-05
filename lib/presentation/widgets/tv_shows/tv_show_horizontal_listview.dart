@@ -1,8 +1,8 @@
-
 import 'package:animate_do/animate_do.dart';
 import 'package:e301_cinemapedia/config/helpers/human_formats.dart';
 import 'package:e301_cinemapedia/domain/entities/tv_show.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class TvShowHorizontalListview extends StatelessWidget {
   final List<TvShow> tvShows;
@@ -30,9 +30,7 @@ class TvShowHorizontalListview extends StatelessWidget {
               scrollDirection: Axis.horizontal,
               physics: const BouncingScrollPhysics(),
               itemBuilder: (context, index) {
-                return FadeInRight(
-                  child: _Slide(tvShow: tvShows[index]),
-                );
+                return FadeInRight(child: _Slide(tvShow: tvShows[index]));
               },
             ),
           ),
@@ -58,37 +56,37 @@ class _Slide extends StatelessWidget {
         children: [
           SizedBox(
             width: 150,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(20),
-              child: Image.network(
-                tvShow.posterPath,
-                width: 150,
-                fit: BoxFit.cover,
-                loadingBuilder: (context, child, loadingProgress) {
-                  if (loadingProgress == null) {
-                    return FadeIn(child: child);
-                  }
-
-                  return AspectRatio(
-                    aspectRatio: 2 / 3,
-                    child: Center(
-                      child: CircularProgressIndicator(
-                        value: loadingProgress.expectedTotalBytes != null
-                            ? loadingProgress.cumulativeBytesLoaded /
-                                (loadingProgress.expectedTotalBytes ?? 1)
-                            : null,
+            child: GestureDetector(
+              onTap: () => context.push('/tv-show/${tvShow.id}'),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(20),
+                child: Image.network(
+                  tvShow.posterPath,
+                  width: 150,
+                  fit: BoxFit.cover,
+                  loadingBuilder: (context, child, loadingProgress) {
+                    if (loadingProgress == null) return FadeIn(child: child);
+                    return AspectRatio(
+                      aspectRatio: 2 / 3,
+                      child: Center(
+                        child: CircularProgressIndicator(
+                          value: loadingProgress.expectedTotalBytes != null
+                              ? loadingProgress.cumulativeBytesLoaded /
+                                  (loadingProgress.expectedTotalBytes ?? 1)
+                              : null,
+                        ),
                       ),
-                    ),
-                  );
-                },
-                errorBuilder: (context, error, stackTrace) {
-                  return const AspectRatio(
-                    aspectRatio: 2 / 3,
-                    child: Center(
-                      child: Icon(Icons.image_not_supported_outlined),
-                    ),
-                  );
-                },
+                    );
+                  },
+                  errorBuilder: (context, error, stackTrace) {
+                    return const AspectRatio(
+                      aspectRatio: 2 / 3,
+                      child: Center(
+                        child: Icon(Icons.image_not_supported_outlined),
+                      ),
+                    );
+                  },
+                ),
               ),
             ),
           ),
@@ -106,11 +104,7 @@ class _Slide extends StatelessWidget {
             width: 150,
             child: Row(
               children: [
-                Icon(
-                  Icons.star_half,
-                  color: Colors.yellow.shade800,
-                  size: 16,
-                ),
+                Icon(Icons.star_half, color: Colors.yellow.shade800, size: 16),
                 const SizedBox(width: 5),
                 Text(
                   tvShow.voteAverage.toStringAsFixed(1),
@@ -144,7 +138,6 @@ class _Title extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final titleStyle = Theme.of(context).textTheme.titleLarge;
-
     return Container(
       padding: const EdgeInsets.only(top: 10),
       margin: const EdgeInsets.symmetric(horizontal: 10),
@@ -154,9 +147,7 @@ class _Title extends StatelessWidget {
           const Spacer(),
           if (subtitle != null)
             FilledButton.tonal(
-              style: const ButtonStyle(
-                visualDensity: VisualDensity.compact,
-              ),
+              style: const ButtonStyle(visualDensity: VisualDensity.compact),
               onPressed: () {},
               child: Text(subtitle!),
             ),
