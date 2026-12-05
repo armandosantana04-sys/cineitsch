@@ -4,6 +4,7 @@ import 'package:e301_cinemapedia/presentation/providers/actors/actors_by_movie_p
 import 'package:e301_cinemapedia/presentation/providers/favorites/favorites_provider.dart';
 import 'package:e301_cinemapedia/presentation/providers/movies/movie_info_provider.dart';
 import 'package:e301_cinemapedia/presentation/widgets/shared/comments_section.dart';
+import 'package:e301_cinemapedia/presentation/widgets/shared/trailer_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -109,7 +110,6 @@ class _MovieDetail extends ConsumerWidget {
                           tooltip: isFavorite
                               ? 'Quitar de favoritos'
                               : 'Agregar a favoritos',
-
                           onPressed: () async {
                             try {
                               await ref
@@ -178,6 +178,11 @@ class _MovieDetail extends ConsumerWidget {
             ],
           ),
         ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: TrailerSection(mediaType: 'movie', mediaId: movie.id),
+        ),
+        const SizedBox(height: 24),
         _ActorsByMovie(movieId: movie.id.toString()),
         const SizedBox(height: 28),
         CommentsSection(mediaType: 'movie', mediaId: movie.id),
