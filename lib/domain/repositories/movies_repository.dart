@@ -11,5 +11,7 @@ abstract class MoviesRepository {
 
   Future<List<Movie>> getMoviesByGenre(int genreId, {int page = 1});
 
+  Future<List<Movie>> getSuggestedMovies({int page = 1});
+
   Future<Movie> getMovieById(String id);
 }
