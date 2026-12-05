@@ -38,6 +38,7 @@ class _TvShowDetails extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final size = MediaQuery.of(context).size;
+    final headerHeight = (size.width * 0.75).clamp(250.0, 420.0).toDouble();
     final textStyle = Theme.of(context).textTheme;
     final castAsync = ref.watch(tvShowCastProvider(tvShow.id.toString()));
     final favoritesAsync = ref.watch(tvFavoritesProvider);
@@ -49,7 +50,7 @@ class _TvShowDetails extends ConsumerWidget {
       body: CustomScrollView(
         slivers: [
           SliverAppBar(
-            expandedHeight: size.height * 0.55,
+            expandedHeight: headerHeight,
             pinned: true,
             backgroundColor: Colors.black,
             foregroundColor: Colors.white,
@@ -199,8 +200,12 @@ class _CastList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (actors.isEmpty) return const Text('No hay reparto disponible.');
+    final screenWidth = MediaQuery.of(context).size.width;
+    final cardWidth = (screenWidth * 0.32).clamp(105.0, 145.0).toDouble();
+    final listHeight = (screenWidth * 0.58).clamp(220.0, 260.0).toDouble();
+
     return SizedBox(
-      height: 245,
+      height: listHeight,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         itemCount: actors.length,
@@ -210,7 +215,7 @@ class _CastList extends StatelessWidget {
             onTap: () => context.push('/actor/${actor.id}'),
             borderRadius: BorderRadius.circular(16),
             child: SizedBox(
-              width: 135,
+              width: cardWidth,
               child: Padding(
                 padding: const EdgeInsets.only(right: 12),
                 child: Column(
