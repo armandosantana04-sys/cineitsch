@@ -4,6 +4,7 @@ import 'package:e301_cinemapedia/domain/entities/tv_show.dart';
 import 'package:e301_cinemapedia/presentation/providers/favorites/tv_favorites_provider.dart';
 import 'package:e301_cinemapedia/presentation/providers/tv_shows/tv_show_cast_provider.dart';
 import 'package:e301_cinemapedia/presentation/providers/tv_shows/tv_show_info_provider.dart';
+import 'package:e301_cinemapedia/presentation/widgets/shared/comments_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -175,6 +176,8 @@ class _TvShowDetails extends ConsumerWidget {
                         const Text('No se pudo cargar el reparto.'),
                     data: (actors) => _CastList(actors: actors),
                   ),
+                  const SizedBox(height: 28),
+                  CommentsSection(mediaType: 'tv', mediaId: tvShow.id),
                 ],
               ),
             ),
