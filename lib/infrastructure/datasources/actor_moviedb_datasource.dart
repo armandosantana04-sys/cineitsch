@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:e301_cinemapedia/config/constants/environment.dart';
 import 'package:e301_cinemapedia/domain/datasources/actors_datasource.dart';
 import 'package:e301_cinemapedia/domain/entities/actor.dart';
+import 'package:e301_cinemapedia/domain/entities/actor_details.dart';
 import 'package:e301_cinemapedia/infrastructure/mappers/actor_mapper.dart';
 import 'package:e301_cinemapedia/infrastructure/models/moviedb/credits_response.dart';
 
@@ -32,5 +33,24 @@ class ActorMoviedbDatasource extends ActorsDatasource {
   @override
   Future<List<Actor>> getActorsByTvShow(String tvShowId) {
     return _getCast('/tv/$tvShowId/credits');
+  }
+
+  @override
+  Future<ActorDetails> getActorById(int actorId) async {
+    final response = await dio.get('/person/$actorId');
+    final data = Map<String, dynamic>.from(response.data as Map);
+    const imageBaseUrl = 'https://image.tmdb.org/t/p/w500';
+    final profilePath = data['profile_path'] as String?;
+
+    return ActorDetails(
+      id: data['id'] as int,
+      name: data['name'] as String? ?? 'Nombre no disponible',
+      biography: data['biography'] as String? ?? '',
+      knownForDepartment: data['known_for_department'] as String? ?? '',
+      birthday: data['birthday'] as String?,
+      deathday: data['deathday'] as String?,
+      placeOfBirth: data['place_of_birth'] as String?,
+      profilePath: profilePath == null ? null : '$imageBaseUrl$profilePath',
+    );
   }
 }
