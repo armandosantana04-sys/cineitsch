@@ -7,6 +7,7 @@ import 'package:e301_cinemapedia/presentation/widgets/shared/comments_section.da
 import 'package:e301_cinemapedia/presentation/widgets/shared/trailer_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 class MovieScreen extends ConsumerStatefulWidget {
   static const name = 'movie-screen';
@@ -168,9 +169,17 @@ class _MovieDetail extends ConsumerWidget {
                 (genre) => Container(
                   margin: const EdgeInsets.only(right: 10),
                   child: Chip(
+                    backgroundColor: const Color(0xFF29231A),
+                    side: const BorderSide(color: Color(0xFFD6B35A)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
                     label: Text(
                       genre,
-                      style: const TextStyle(color: Colors.black87),
+                      style: const TextStyle(
+                        color: Color(0xFFFFD978),
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
                 ),
@@ -207,18 +216,30 @@ class _ActorsByMovie extends ConsumerWidget {
 
     final actors = actorsByMovie[movieId]!;
 
-    return SizedBox(
-      height: 300,
-      child: ListView.builder(
+    if (actors.isEmpty) {
+      return const Text('No hay reparto disponible.');
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('Reparto', style: Theme.of(context).textTheme.titleLarge),
+        const SizedBox(height: 12),
+        SizedBox(
+          height: 300,
+          child: ListView.builder(
         scrollDirection: Axis.horizontal,
         itemCount: actors.length,
         itemBuilder: (context, index) {
           final actor = actors[index];
 
-          return Container(
-            padding: const EdgeInsets.all(8.0),
-            width: 135,
-            child: Column(
+          return InkWell(
+            onTap: () => context.push('/actor/${actor.id}'),
+            borderRadius: BorderRadius.circular(20),
+            child: Container(
+              padding: const EdgeInsets.all(8.0),
+              width: 135,
+              child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 FadeInRight(
@@ -249,10 +270,13 @@ class _ActorsByMovie extends ConsumerWidget {
                   ),
                 ),
               ],
+              ),
             ),
           );
         },
       ),
+        ),
+      ],
     );
   }
 }
