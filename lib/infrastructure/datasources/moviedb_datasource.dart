@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:e301_cinemapedia/config/constants/environment.dart';
 import 'package:e301_cinemapedia/domain/datasources/movies_datasource.dart';
 import 'package:e301_cinemapedia/domain/entities/movie.dart';
+import 'package:e301_cinemapedia/domain/entities/trailer.dart';
 import 'package:e301_cinemapedia/infrastructure/mappers/movie_mapper.dart';
 import 'package:e301_cinemapedia/infrastructure/models/moviedb/movie_details.dart';
 import 'package:e301_cinemapedia/infrastructure/models/moviedb/moviedb_response.dart';
@@ -92,5 +93,11 @@ class MoviedbDatasource extends MoviesDatasource {
 
     final movieDetails = MovieDetails.fromJson(response.data);
     return MovieMapper.movieDetailsToEntity(movieDetails);
+  }
+
+  @override
+  Future<List<Trailer>> getMovieTrailers(String id) async {
+    final response = await dio.get('/movie/$id/videos');
+    return Trailer.fromResponse(response.data);
   }
 }
