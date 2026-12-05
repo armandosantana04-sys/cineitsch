@@ -66,6 +66,15 @@ class MoviedbDatasource extends MoviesDatasource {
     return _jsonToMovies(response.data);
   }
 
+  @override
+  Future<List<Movie>> getSuggestedMovies({int page = 1}) async {
+    final response = await dio.get(
+      '/trending/movie/week',
+      queryParameters: {'page': page},
+    );
+    return _jsonToMovies(response.data);
+  }
+
   List<Movie> _jsonToMovies(Map<String, dynamic> json) {
     final movieDBResponse = MovieDbResponse.fromJson(json);
     return movieDBResponse.results
