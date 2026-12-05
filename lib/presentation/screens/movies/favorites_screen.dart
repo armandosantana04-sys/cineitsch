@@ -25,57 +25,55 @@ class FavoritesScreen extends ConsumerWidget {
       body: isLoading || tvFavoritesAsync.isLoading
           ? const Center(child: CircularProgressIndicator())
           : error != null || tvFavoritesAsync.hasError
-              ? const Center(
-                  child: Text('No se pudieron cargar tus favoritos.'),
-                )
-              : movies.isEmpty && tvShows.isEmpty
-                  ? Center(
-                      child: Padding(
-                        padding: const EdgeInsets.all(28),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.favorite_border_rounded,
-                              size: 56,
-                              color: Theme.of(context).colorScheme.primary,
-                            ),
-                            const SizedBox(height: 16),
-                            Text(
-                              'Tu lista está vacía',
-                              style: Theme.of(context).textTheme.titleLarge,
-                            ),
-                            const SizedBox(height: 8),
-                            const Text(
-                              'Guarda películas y programas de TV tocando el corazón en sus detalles.',
-                              textAlign: TextAlign.center,
-                            ),
-                          ],
-                        ),
-                      ),
-                    )
-                  : ListView(
-                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-                      children: [
-                        if (movies.isNotEmpty) ...[
-                          Text(
-                            'Películas',
-                            style: Theme.of(context).textTheme.titleLarge,
-                          ),
-                          const SizedBox(height: 12),
-                          _MovieFavoritesGrid(movies: movies),
-                          const SizedBox(height: 24),
-                        ],
-                        if (tvShows.isNotEmpty) ...[
-                          Text(
-                            'Programas de TV',
-                            style: Theme.of(context).textTheme.titleLarge,
-                          ),
-                          const SizedBox(height: 12),
-                          _TvFavoritesGrid(tvShows: tvShows),
-                        ],
-                      ],
+          ? const Center(child: Text('No se pudieron cargar tus favoritos.'))
+          : movies.isEmpty && tvShows.isEmpty
+          ? Center(
+              child: Padding(
+                padding: const EdgeInsets.all(28),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.favorite_border_rounded,
+                      size: 56,
+                      color: Theme.of(context).colorScheme.primary,
                     ),
+                    const SizedBox(height: 16),
+                    Text(
+                      'Tu lista está vacía',
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                    const SizedBox(height: 8),
+                    const Text(
+                      'Guarda películas y programas de TV tocando el corazón en sus detalles.',
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
+                ),
+              ),
+            )
+          : ListView(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+              children: [
+                if (movies.isNotEmpty) ...[
+                  Text(
+                    'Películas',
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                  const SizedBox(height: 12),
+                  _MovieFavoritesGrid(movies: movies),
+                  const SizedBox(height: 24),
+                ],
+                if (tvShows.isNotEmpty) ...[
+                  Text(
+                    'Programas de TV',
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                  const SizedBox(height: 12),
+                  _TvFavoritesGrid(tvShows: tvShows),
+                ],
+              ],
+            ),
       bottomNavigationBar: const CustomBottomNavigation(currentIndex: 4),
     );
   }
@@ -92,11 +90,11 @@ class _MovieFavoritesGrid extends StatelessWidget {
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       itemCount: movies.length,
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 3,
+      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+        maxCrossAxisExtent: 170,
         crossAxisSpacing: 12,
         mainAxisSpacing: 16,
-        childAspectRatio: 0.52,
+        childAspectRatio: 0.58,
       ),
       itemBuilder: (context, index) {
         final movie = movies[index];
@@ -121,11 +119,11 @@ class _TvFavoritesGrid extends StatelessWidget {
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       itemCount: tvShows.length,
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 3,
+      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+        maxCrossAxisExtent: 170,
         crossAxisSpacing: 12,
         mainAxisSpacing: 16,
-        childAspectRatio: 0.52,
+        childAspectRatio: 0.58,
       ),
       itemBuilder: (context, index) {
         final tvShow = tvShows[index];
@@ -154,6 +152,7 @@ class _FavoritePoster extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
+      borderRadius: BorderRadius.circular(12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -166,9 +165,8 @@ class _FavoritePoster extends StatelessWidget {
                 fit: BoxFit.cover,
                 errorBuilder: (_, __, ___) => Container(
                   color: Theme.of(context).colorScheme.surface,
-                  child: const Center(
-                    child: Icon(Icons.movie_outlined),
-                  ),
+                  alignment: Alignment.center,
+                  child: const Icon(Icons.movie_outlined),
                 ),
               ),
             ),
