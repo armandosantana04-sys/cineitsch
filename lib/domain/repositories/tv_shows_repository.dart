@@ -1,3 +1,4 @@
+import 'package:e301_cinemapedia/domain/entities/trailer.dart';
 import 'package:e301_cinemapedia/domain/entities/tv_show.dart';
 
 abstract class TvShowsRepository {
@@ -14,4 +15,6 @@ abstract class TvShowsRepository {
   Future<List<TvShow>> getSuggestedTvShows({int page = 1});
 
   Future<TvShow> getTvShowById(String id);
+
+  Future<List<Trailer>> getTvShowTrailers(String id);
 }
