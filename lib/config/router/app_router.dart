@@ -35,7 +35,6 @@ final appRouter = GoRouter(
 
     if (!isSignedIn && !isPublicRoute) return '/auth';
     if (isSignedIn && isPublicRoute) return '/';
-
     return null;
   },
   routes: [
@@ -94,6 +93,14 @@ final appRouter = GoRouter(
       path: '/tv-shows',
       name: TvShowsScreen.name,
       builder: (context, state) => const TvShowsScreen(),
+    ),
+    GoRoute(
+      path: '/tv-show/:id',
+      name: TvShowScreen.name,
+      builder: (context, state) {
+        final tvShowId = state.pathParameters['id'] ?? 'no-id';
+        return TvShowScreen(tvShowId: tvShowId);
+      },
     ),
   ],
 );
