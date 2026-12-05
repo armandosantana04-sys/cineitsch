@@ -1,5 +1,6 @@
 import 'package:e301_cinemapedia/domain/datasources/actors_datasource.dart';
 import 'package:e301_cinemapedia/domain/entities/actor.dart';
+import 'package:e301_cinemapedia/domain/entities/actor_details.dart';
 import 'package:e301_cinemapedia/domain/repositories/actors_repository.dart';
 
 class ActorRepositoryImpl extends ActorsRepository {
@@ -15,5 +16,10 @@ class ActorRepositoryImpl extends ActorsRepository {
   @override
   Future<List<Actor>> getActorsByTvShow(String tvShowId) {
     return datasource.getActorsByTvShow(tvShowId);
+  }
+
+  @override
+  Future<ActorDetails> getActorById(int actorId) {
+    return datasource.getActorById(actorId);
   }
 }
