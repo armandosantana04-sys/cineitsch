@@ -23,6 +23,11 @@ final topRatedMoviesProvider =
       return MoviesNotifier(fetchMoreMovies: fetchMoreMovies);
     });
 
+final suggestedMoviesProvider = FutureProvider((ref) {
+  final repository = ref.watch(movieRepositoryProvider);
+  return repository.getSuggestedMovies();
+});
+
 final upcomingMoviesProvider =
     StateNotifierProvider<MoviesNotifier, List<Movie>>((ref) {
       final fetchMoreMovies = ref.watch(movieRepositoryProvider).getUpcoming;
