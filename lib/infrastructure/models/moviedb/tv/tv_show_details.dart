@@ -1,4 +1,3 @@
-
 class TvShowDetails {
   final bool adult;
   final String backdropPath;
@@ -50,46 +49,47 @@ class TvShowDetails {
     required this.voteCount,
   });
 
-  factory TvShowDetails.fromJson(Map<String, dynamic> json) =>
-      TvShowDetails(
-        adult: json['adult'] ?? false,
-        backdropPath: json['backdrop_path'] ?? '',
-        createdBy: (json['created_by'] as List? ?? [])
-            .map((e) => e['name'] as String? ?? '')
-            .toList(),
-        genres: (json['genres'] as List? ?? [])
-            .map((e) => GenreTv.fromJson(e))
-            .toList(),
-        homepage: json['homepage'] ?? '',
-        id: json['id'],
-        originCountry: List<String>.from(json['origin_country'] ?? []),
-        originalLanguage: json['original_language'] ?? '',
-        originalName: json['original_name'] ?? '',
-        overview: json['overview'] ?? '',
-        popularity: (json['popularity'] ?? 0).toDouble(),
-        posterPath: json['poster_path'] ?? '',
-        networks: (json['networks'] as List? ?? [])
-            .map((e) => NetworkTv.fromJson(e))
-            .toList(),
-        numberOfEpisodes: json['number_of_episodes'] ?? 0,
-        numberOfSeasons: json['number_of_seasons'] ?? 0,
-        firstAirDate: json['first_air_date'] != null &&
-                json['first_air_date'].toString().isNotEmpty
-            ? DateTime.parse(json['first_air_date'])
-            : DateTime.now(),
-        lastAirDate: json['last_air_date'] != null &&
-                json['last_air_date'].toString().isNotEmpty
-            ? DateTime.parse(json['last_air_date'])
-            : null,
-        name: json['name'] ?? '',
-        seasons: (json['seasons'] as List? ?? [])
-            .map((e) => SeasonTv.fromJson(e))
-            .toList(),
-        status: json['status'] ?? '',
-        type: json['type'] ?? '',
-        voteAverage: (json['vote_average'] ?? 0).toDouble(),
-        voteCount: json['vote_count'] ?? 0,
-      );
+  factory TvShowDetails.fromJson(Map<String, dynamic> json) => TvShowDetails(
+    adult: json['adult'] ?? false,
+    backdropPath: json['backdrop_path'] ?? '',
+    createdBy: (json['created_by'] as List? ?? [])
+        .map((e) => e['name'] as String? ?? '')
+        .toList(),
+    genres: (json['genres'] as List? ?? [])
+        .map((e) => GenreTv.fromJson(e))
+        .toList(),
+    homepage: json['homepage'] ?? '',
+    id: json['id'],
+    originCountry: List<String>.from(json['origin_country'] ?? []),
+    originalLanguage: json['original_language'] ?? '',
+    originalName: json['original_name'] ?? '',
+    overview: json['overview'] ?? '',
+    popularity: (json['popularity'] ?? 0).toDouble(),
+    posterPath: json['poster_path'] ?? '',
+    networks: (json['networks'] as List? ?? [])
+        .map((e) => NetworkTv.fromJson(e))
+        .toList(),
+    numberOfEpisodes: json['number_of_episodes'] ?? 0,
+    numberOfSeasons: json['number_of_seasons'] ?? 0,
+    firstAirDate:
+        json['first_air_date'] != null &&
+            json['first_air_date'].toString().isNotEmpty
+        ? DateTime.parse(json['first_air_date'])
+        : DateTime.now(),
+    lastAirDate:
+        json['last_air_date'] != null &&
+            json['last_air_date'].toString().isNotEmpty
+        ? DateTime.parse(json['last_air_date'])
+        : null,
+    name: json['name'] ?? '',
+    seasons: (json['seasons'] as List? ?? [])
+        .map((e) => SeasonTv.fromJson(e))
+        .toList(),
+    status: json['status'] ?? '',
+    type: json['type'] ?? '',
+    voteAverage: (json['vote_average'] ?? 0).toDouble(),
+    voteCount: json['vote_count'] ?? 0,
+  );
 }
 
 class GenreTv {
@@ -149,8 +149,7 @@ class SeasonTv {
     posterPath: json['poster_path'] ?? '',
     seasonNumber: json['season_number'] ?? 0,
     episodeCount: json['episode_count'] ?? 0,
-    airDate: json['air_date'] != null &&
-            json['air_date'].toString().isNotEmpty
+    airDate: json['air_date'] != null && json['air_date'].toString().isNotEmpty
         ? DateTime.parse(json['air_date'])
         : null,
   );

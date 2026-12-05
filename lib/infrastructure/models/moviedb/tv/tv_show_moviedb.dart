@@ -1,4 +1,3 @@
-
 class TvShowMovieDB {
   final bool adult;
   final String backdropPath;
@@ -30,26 +29,25 @@ class TvShowMovieDB {
     required this.voteCount,
   });
 
-  factory TvShowMovieDB.fromJson(Map<String, dynamic> json) =>
-      TvShowMovieDB(
-        adult: json['adult'] ?? false,
-        backdropPath: json['backdrop_path'] ?? '',
-        genreIds: List<int>.from(json['genre_ids'] ?? []),
-        id: json['id'],
-        originalLanguage: json['original_language'] ?? '',
-        originalName: json['original_name'] ?? '',
-        overview: json['overview'] ?? '',
-        popularity: (json['popularity'] ?? 0).toDouble(),
-        posterPath: json['poster_path'] ?? '',
-        firstAirDate:
-            (json['first_air_date'] != null &&
-                json['first_air_date'].toString().isNotEmpty)
-            ? DateTime.parse(json['first_air_date'])
-            : DateTime.now(),
-        name: json['name'] ?? '',
-        voteAverage: (json['vote_average'] ?? 0).toDouble(),
-        voteCount: json['vote_count'] ?? 0,
-      );
+  factory TvShowMovieDB.fromJson(Map<String, dynamic> json) => TvShowMovieDB(
+    adult: json['adult'] ?? false,
+    backdropPath: json['backdrop_path'] ?? '',
+    genreIds: List<int>.from(json['genre_ids'] ?? []),
+    id: json['id'],
+    originalLanguage: json['original_language'] ?? '',
+    originalName: json['original_name'] ?? '',
+    overview: json['overview'] ?? '',
+    popularity: (json['popularity'] ?? 0).toDouble(),
+    posterPath: json['poster_path'] ?? '',
+    firstAirDate:
+        (json['first_air_date'] != null &&
+            json['first_air_date'].toString().isNotEmpty)
+        ? DateTime.parse(json['first_air_date'])
+        : DateTime.now(),
+    name: json['name'] ?? '',
+    voteAverage: (json['vote_average'] ?? 0).toDouble(),
+    voteCount: json['vote_count'] ?? 0,
+  );
 
   Map<String, dynamic> toJson() => {
     'adult': adult,

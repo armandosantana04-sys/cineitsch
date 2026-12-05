@@ -90,5 +90,10 @@ final appRouter = GoRouter(
         return MovieScreen(movieId: movieId);
       },
     ),
+    GoRoute(
+      path: '/tv-shows',
+      name: TvShowsScreen.name,
+      builder: (context, state) => const TvShowsScreen(),
+    ),
   ],
 );

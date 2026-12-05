@@ -75,7 +75,6 @@ class CategoriesScreen extends StatelessWidget {
           );
         },
       ),
-      bottomNavigationBar: const CustomBottomNavigation(currentIndex: 1),
-    );
+bottomNavigationBar: const CustomBottomNavigation(currentIndex: 2),    );
   }
 }

@@ -1,7 +1,6 @@
-
 import 'package:e301_cinemapedia/domain/entities/tv_show.dart';
-import 'package:e301_cinemapedia/infrastructure/models/tv/tv_show_details.dart';
-import 'package:e301_cinemapedia/infrastructure/models/tv/tv_show_moviedb.dart';
+import 'package:e301_cinemapedia/infrastructure/models/moviedb/tv/tv_show_details.dart';
+import 'package:e301_cinemapedia/infrastructure/models/moviedb/tv/tv_show_moviedb.dart';
 
 class TvShowMapper {
   static const String _placeholder =

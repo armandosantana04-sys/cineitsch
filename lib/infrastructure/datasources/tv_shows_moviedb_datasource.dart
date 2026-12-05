@@ -1,11 +1,10 @@
-
 import 'package:dio/dio.dart';
 import 'package:e301_cinemapedia/config/constants/environment.dart';
 import 'package:e301_cinemapedia/domain/datasources/tv_shows_datasource.dart';
 import 'package:e301_cinemapedia/domain/entities/tv_show.dart';
 import 'package:e301_cinemapedia/infrastructure/mappers/tv_show_mapper.dart';
-import 'package:e301_cinemapedia/infrastructure/models/tv/tv_show_details.dart';
-import 'package:e301_cinemapedia/infrastructure/models/tv/tv_show_moviedb.dart';
+import 'package:e301_cinemapedia/infrastructure/models/moviedb/tv/tv_show_details.dart';
+import 'package:e301_cinemapedia/infrastructure/models/moviedb/tv/tv_show_moviedb.dart';
 
 class TvShowsMoviedbDatasource extends TvShowsDatasource {
   final dio = Dio(
@@ -55,10 +54,7 @@ class TvShowsMoviedbDatasource extends TvShowsDatasource {
   }
 
   @override
-  Future<List<TvShow>> getTvShowsByGenre(
-    int genreId, {
-    int page = 1,
-  }) async {
+  Future<List<TvShow>> getTvShowsByGenre(int genreId, {int page = 1}) async {
     final response = await dio.get(
       '/discover/tv',
       queryParameters: {

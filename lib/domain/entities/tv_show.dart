@@ -1,4 +1,3 @@
-
 class TvShow {
   final bool adult;
   final String backdropPath;

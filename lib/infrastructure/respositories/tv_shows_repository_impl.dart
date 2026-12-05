@@ -1,4 +1,3 @@
-
 import 'package:e301_cinemapedia/domain/datasources/tv_shows_datasource.dart';
 import 'package:e301_cinemapedia/domain/entities/tv_show.dart';
 import 'package:e301_cinemapedia/domain/repositories/tv_shows_repository.dart';
@@ -38,4 +37,3 @@ class TvShowsRepositoryImpl extends TvShowsRepository {
     return datasource.getTvShowById(id);
   }
 }
-
