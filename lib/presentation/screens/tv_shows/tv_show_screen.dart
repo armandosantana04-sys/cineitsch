@@ -5,6 +5,7 @@ import 'package:e301_cinemapedia/presentation/providers/favorites/tv_favorites_p
 import 'package:e301_cinemapedia/presentation/providers/tv_shows/tv_show_cast_provider.dart';
 import 'package:e301_cinemapedia/presentation/providers/tv_shows/tv_show_info_provider.dart';
 import 'package:e301_cinemapedia/presentation/widgets/shared/comments_section.dart';
+import 'package:e301_cinemapedia/presentation/widgets/shared/trailer_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -164,6 +165,8 @@ class _TvShowDetails extends ConsumerWidget {
                         : 'No hay sinopsis disponible para esta serie.',
                     style: textStyle.bodyLarge,
                   ),
+                  const SizedBox(height: 24),
+                  TrailerSection(mediaType: 'tv', mediaId: tvShow.id),
                   const SizedBox(height: 24),
                   Text('Reparto', style: textStyle.titleLarge),
                   const SizedBox(height: 12),
