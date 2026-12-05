@@ -33,6 +33,11 @@ class TvShowsRepositoryImpl extends TvShowsRepository {
   }
 
   @override
+  Future<List<TvShow>> getSuggestedTvShows({int page = 1}) {
+    return datasource.getSuggestedTvShows(page: page);
+  }
+
+  @override
   Future<TvShow> getTvShowById(String id) {
     return datasource.getTvShowById(id);
   }
