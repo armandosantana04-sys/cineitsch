@@ -21,13 +21,13 @@ class CustomAppbar extends StatelessWidget {
                 width: 36,
                 height: 36,
                 decoration: BoxDecoration(
-                  color: colors.primary,
-                  borderRadius: BorderRadius.circular(10),
+                  color: Colors.black,
+                  borderRadius: BorderRadius.circular(8),
                 ),
-                child: const Icon(
-                  Icons.local_movies_rounded,
-                  color: Colors.white,
-                  size: 22,
+                clipBehavior: Clip.antiAlias,
+                child: Image.asset(
+                  'assets/icon/app_icon.png',
+                  fit: BoxFit.contain,
                 ),
               ),
               const SizedBox(width: 10),
