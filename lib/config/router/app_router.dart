@@ -77,6 +77,14 @@ final appRouter = GoRouter(
       },
     ),
     GoRoute(
+      path: '/tv-category/:id',
+      name: 'category-tv-shows',
+      builder: (context, state) {
+        final genreId = int.tryParse(state.pathParameters['id'] ?? '') ?? 0;
+        return CategoryTvShowsScreen(genreId: genreId);
+      },
+    ),
+    GoRoute(
       path: '/favorites',
       name: FavoritesScreen.name,
       builder: (context, state) => const FavoritesScreen(),
