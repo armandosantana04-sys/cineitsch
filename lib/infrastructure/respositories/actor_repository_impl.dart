@@ -11,4 +11,9 @@ class ActorRepositoryImpl extends ActorsRepository {
   Future<List<Actor>> getActorsByMovie(String movieId) {
     return datasource.getActorsByMovie(movieId);
   }
+
+  @override
+  Future<List<Actor>> getActorsByTvShow(String tvShowId) {
+    return datasource.getActorsByTvShow(tvShowId);
+  }
 }
