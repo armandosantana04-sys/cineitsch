@@ -10,3 +10,4 @@ export 'package:e301_cinemapedia/presentation/screens/auth/profile_screen.dart';
 export 'package:e301_cinemapedia/presentation/screens/tv_shows/tv_shows_screen.dart';
 export 'package:e301_cinemapedia/presentation/screens/tv_shows/tv_show_screen.dart';
 export 'package:e301_cinemapedia/presentation/screens/tv_shows/category_tv_shows_screen.dart';
+export 'package:e301_cinemapedia/presentation/screens/search/search_screen.dart';
