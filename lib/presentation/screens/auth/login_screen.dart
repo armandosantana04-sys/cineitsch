@@ -109,16 +109,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   children: [
                     Center(
                       child: Container(
-                        width: 68,
-                        height: 68,
+                        width: 88,
+                        height: 88,
                         decoration: BoxDecoration(
-                          color: colors.primary,
+                          color: Colors.black,
                           borderRadius: BorderRadius.circular(20),
                         ),
-                        child: const Icon(
-                          Icons.local_movies_rounded,
-                          color: Colors.white,
-                          size: 38,
+                        clipBehavior: Clip.antiAlias,
+                        child: Image.asset(
+                          'assets/icon/app_icon.png',
+                          fit: BoxFit.contain,
                         ),
                       ),
                     ),
