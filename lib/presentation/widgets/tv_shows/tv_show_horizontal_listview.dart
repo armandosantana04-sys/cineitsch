@@ -20,7 +20,7 @@ class TvShowHorizontalListview extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final cardWidth = (constraints.maxWidth * 0.40).clamp(125.0, 175.0);
+        final cardWidth = (constraints.maxWidth * 0.40).clamp(125.0, 175.0).toDouble();
         final posterHeight = cardWidth * 1.5;
         final hasHeader = title != null || subtitle != null;
         final headerHeight = hasHeader ? 54.0 : 8.0;
