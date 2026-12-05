@@ -11,5 +11,7 @@ abstract class TvShowsDatasource {
 
   Future<List<TvShow>> getTvShowsByGenre(int genreId, {int page = 1});
 
+  Future<List<TvShow>> getSuggestedTvShows({int page = 1});
+
   Future<TvShow> getTvShowById(String id);
 }
