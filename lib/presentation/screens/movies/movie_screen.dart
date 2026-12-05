@@ -63,6 +63,7 @@ class _MovieDetail extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final size = MediaQuery.of(context).size;
+    final posterWidth = (size.width * 0.30).clamp(100.0, 150.0);
     final textStyle = Theme.of(context).textTheme;
     final isFavorite = ref.watch(
       favoritesProvider.select(
@@ -80,14 +81,16 @@ class _MovieDetail extends ConsumerWidget {
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(20),
-                child: Image.network(
-                  movie.posterPath,
-                  width: size.width * 0.3,
-                  errorBuilder: (_, __, ___) => Container(
-                    width: size.width * 0.3,
-                    height: 190,
-                    color: Theme.of(context).colorScheme.surface,
-                    child: const Icon(Icons.movie_outlined),
+                child: SizedBox(
+                  width: posterWidth,
+                  height: posterWidth * 1.5,
+                  child: Image.network(
+                    movie.posterPath,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, __, ___) => Container(
+                      color: Theme.of(context).colorScheme.surface,
+                      child: const Icon(Icons.movie_outlined),
+                    ),
                   ),
                 ),
               ),
@@ -290,8 +293,10 @@ class _CustomSliverAppBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
 
+    final expandedHeight = (size.height * 0.48).clamp(250.0, 420.0);
+
     return SliverAppBar(
-      expandedHeight: size.height * 0.7,
+      expandedHeight: expandedHeight,
       backgroundColor: Colors.black,
       foregroundColor: Colors.white,
       flexibleSpace: FlexibleSpaceBar(
