@@ -8,6 +8,7 @@ import 'package:e301_cinemapedia/presentation/widgets/shared/comments_section.da
 import 'package:e301_cinemapedia/presentation/widgets/shared/trailer_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 class TvShowScreen extends ConsumerWidget {
   static const name = 'tv-show-screen';
@@ -205,11 +206,14 @@ class _CastList extends StatelessWidget {
         itemCount: actors.length,
         itemBuilder: (context, index) {
           final actor = actors[index];
-          return SizedBox(
-            width: 135,
-            child: Padding(
-              padding: const EdgeInsets.only(right: 12),
-              child: Column(
+          return InkWell(
+            onTap: () => context.push('/actor/${actor.id}'),
+            borderRadius: BorderRadius.circular(16),
+            child: SizedBox(
+              width: 135,
+              child: Padding(
+                padding: const EdgeInsets.only(right: 12),
+                child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
@@ -242,6 +246,7 @@ class _CastList extends StatelessWidget {
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ],
+                ),
               ),
             ),
           );
