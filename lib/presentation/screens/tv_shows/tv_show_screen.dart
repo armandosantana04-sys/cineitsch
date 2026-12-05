@@ -38,7 +38,7 @@ class _TvShowDetails extends ConsumerWidget {
     final textStyle = Theme.of(context).textTheme;
     final castAsync = ref.watch(tvShowCastProvider(tvShow.id.toString()));
     final favoritesAsync = ref.watch(tvFavoritesProvider);
-    final isFavorite = favoritesAsync.valueOrNull
+    final isFavorite = favoritesAsync.value
             ?.any((favorite) => favorite.id == tvShow.id) ??
         false;
 
