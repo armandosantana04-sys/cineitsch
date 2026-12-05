@@ -16,7 +16,7 @@ class MoviesSlideshow extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final height = (constraints.maxWidth * 0.58).clamp(190.0, 300.0);
+        final height = (constraints.maxWidth * 0.58).clamp(190.0, 300.0).toDouble();
 
         return SizedBox(
           height: height,
