@@ -15,9 +15,12 @@ class CustomBottomNavigation extends StatelessWidget {
         context.go('/tv-shows');
         break;
       case 2:
-        context.go('/categories');
+        context.go('/suggestions');
         break;
       case 3:
+        context.go('/categories');
+        break;
+      case 4:
         context.go('/favorites');
         break;
     }
@@ -42,6 +45,10 @@ class CustomBottomNavigation extends StatelessWidget {
         BottomNavigationBarItem(
           icon: Icon(Icons.live_tv_rounded),
           label: 'Series',
+        ),
+        BottomNavigationBarItem(
+          icon: Icon(Icons.auto_awesome_outlined),
+          label: 'Sugerencias',
         ),
         BottomNavigationBarItem(
           icon: Icon(Icons.category_outlined),
