@@ -1,5 +1,6 @@
 import 'package:e301_cinemapedia/domain/datasources/movies_datasource.dart';
 import 'package:e301_cinemapedia/domain/entities/movie.dart';
+import 'package:e301_cinemapedia/domain/entities/trailer.dart';
 import 'package:e301_cinemapedia/domain/repositories/movies_repository.dart';
 
 class MovieRepositoryImpl extends MoviesRepository {
@@ -40,5 +41,10 @@ class MovieRepositoryImpl extends MoviesRepository {
   @override
   Future<Movie> getMovieById(String id) {
     return datasource.getMovieById(id);
+  }
+
+  @override
+  Future<List<Trailer>> getMovieTrailers(String id) {
+    return datasource.getMovieTrailers(id);
   }
 }
