@@ -80,7 +80,7 @@ class CategoriesScreen extends StatelessWidget {
             ),
           ],
         ),
-        bottomNavigationBar: const CustomBottomNavigation(currentIndex: 2),
+        bottomNavigationBar: const CustomBottomNavigation(currentIndex: 3),
       ),
     );
   }
