@@ -12,3 +12,4 @@ export 'package:e301_cinemapedia/presentation/screens/tv_shows/tv_show_screen.da
 export 'package:e301_cinemapedia/presentation/screens/tv_shows/category_tv_shows_screen.dart';
 export 'package:e301_cinemapedia/presentation/screens/search/search_screen.dart';
 export 'package:e301_cinemapedia/presentation/screens/actors/actor_screen.dart';
+export 'package:e301_cinemapedia/presentation/screens/movies/suggestions_screen.dart';
