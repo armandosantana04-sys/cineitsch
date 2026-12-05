@@ -1,5 +1,5 @@
 name: e301_cinemapedia
-description: "A new Flutter project."
+description: "CineItsch - aplicación móvil de películas y series."
 publish_to: 'none'
 version: 0.1.0+1
 
@@ -22,12 +22,19 @@ dependencies:
   url_launcher: ^6.3.2
 
 dev_dependencies:
+  flutter_launcher_icons: ^0.14.4
   flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
 
 flutter:
   uses-material-design: true
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/app_icon.png"
+  remove_alpha_ios: true
 
   assets:
     - .env
