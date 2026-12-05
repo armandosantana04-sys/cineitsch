@@ -6,22 +6,22 @@ class CustomBottomNavigation extends StatelessWidget {
 
   const CustomBottomNavigation({super.key, this.currentIndex = 0});
 
-void _onTap(BuildContext context, int index) {
-  switch (index) {
-    case 0:
-      context.go('/');
-      break;
-    case 1:
-      context.go('/tv-shows');
-      break;
-    case 2:
-      context.go('/categories');
-      break;
-    case 3:
-      context.go('/favorites');
-      break;
+  void _onTap(BuildContext context, int index) {
+    switch (index) {
+      case 0:
+        context.go('/');
+        break;
+      case 1:
+        context.go('/tv-shows');
+        break;
+      case 2:
+        context.go('/categories');
+        break;
+      case 3:
+        context.go('/favorites');
+        break;
+    }
   }
-}
 
   @override
   Widget build(BuildContext context) {
@@ -35,23 +35,23 @@ void _onTap(BuildContext context, int index) {
       selectedFontSize: 12,
       unselectedFontSize: 12,
       items: const [
-  BottomNavigationBarItem(
-    icon: Icon(Icons.home_rounded),
-    label: 'Inicio',
-  ),
-  BottomNavigationBarItem(
-    icon: Icon(Icons.live_tv_rounded),
-    label: 'Series',
-  ),
-  BottomNavigationBarItem(
-    icon: Icon(Icons.category_outlined),
-    label: 'Categorías',
-  ),
-  BottomNavigationBarItem(
-    icon: Icon(Icons.favorite_border_rounded),
-    label: 'Favoritos',
-  ),
-],
+        BottomNavigationBarItem(
+          icon: Icon(Icons.home_rounded),
+          label: 'Inicio',
+        ),
+        BottomNavigationBarItem(
+          icon: Icon(Icons.live_tv_rounded),
+          label: 'Series',
+        ),
+        BottomNavigationBarItem(
+          icon: Icon(Icons.category_outlined),
+          label: 'Categorías',
+        ),
+        BottomNavigationBarItem(
+          icon: Icon(Icons.favorite_border_rounded),
+          label: 'Favoritos',
+        ),
+      ],
     );
   }
 }

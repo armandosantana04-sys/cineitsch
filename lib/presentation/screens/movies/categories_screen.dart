@@ -71,8 +71,7 @@ class CategoriesScreen extends StatelessWidget {
           children: [
             _GenreGrid(
               genres: movieGenres,
-              onGenreSelected: (genre) =>
-                  context.push('/category/${genre.id}'),
+              onGenreSelected: (genre) => context.push('/category/${genre.id}'),
             ),
             _GenreGrid(
               genres: tvShowGenres,
@@ -91,10 +90,7 @@ class _GenreGrid extends StatelessWidget {
   final List<MovieGenre> genres;
   final ValueChanged<MovieGenre> onGenreSelected;
 
-  const _GenreGrid({
-    required this.genres,
-    required this.onGenreSelected,
-  });
+  const _GenreGrid({required this.genres, required this.onGenreSelected});
 
   @override
   Widget build(BuildContext context) {

@@ -91,6 +91,7 @@ class FavoritesScreen extends ConsumerWidget {
                 );
               },
             ),
-bottomNavigationBar: const CustomBottomNavigation(currentIndex: 3),    );
+      bottomNavigationBar: const CustomBottomNavigation(currentIndex: 3),
+    );
   }
 }

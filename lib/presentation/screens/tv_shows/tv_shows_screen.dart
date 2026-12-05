@@ -21,9 +21,7 @@ class TvShowsScreen extends ConsumerWidget {
         slivers: [
           SliverAppBar(
             floating: true,
-            flexibleSpace: const FlexibleSpaceBar(
-              title: CustomAppbar(),
-            ),
+            flexibleSpace: const FlexibleSpaceBar(title: CustomAppbar()),
             expandedHeight: 130,
           ),
           SliverList(
@@ -38,10 +36,7 @@ class TvShowsScreen extends ConsumerWidget {
                 subtitle: 'Actualmente',
                 tvShows: onTheAir,
               ),
-              _TvShowSection(
-                title: 'Populares',
-                tvShows: popular,
-              ),
+              _TvShowSection(title: 'Populares', tvShows: popular),
               _TvShowSection(
                 title: 'Mejor calificadas',
                 subtitle: 'De todos los tiempos',
@@ -77,15 +72,11 @@ class _TvShowSection extends StatelessWidget {
       ),
       loading: () => const SizedBox(
         height: 350,
-        child: Center(
-          child: CircularProgressIndicator(),
-        ),
+        child: Center(child: CircularProgressIndicator()),
       ),
       error: (error, stackTrace) => const SizedBox(
         height: 120,
-        child: Center(
-          child: Text('No se pudieron cargar las series'),
-        ),
+        child: Center(child: Text('No se pudieron cargar las series')),
       ),
     );
   }

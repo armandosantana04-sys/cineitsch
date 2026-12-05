@@ -16,9 +16,8 @@ class TvShowScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final tvShowAsync = ref.watch(tvShowInfoProvider(tvShowId));
     return tvShowAsync.when(
-      loading: () => const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      ),
+      loading: () =>
+          const Scaffold(body: Center(child: CircularProgressIndicator())),
       error: (error, stack) => Scaffold(
         appBar: AppBar(),
         body: const Center(child: Text('No se pudo cargar la serie')),
@@ -47,21 +46,30 @@ class _TvShowDetails extends ConsumerWidget {
             backgroundColor: Colors.black,
             foregroundColor: Colors.white,
             flexibleSpace: FlexibleSpaceBar(
-              title: Text(tvShow.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+              title: Text(
+                tvShow.name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
               background: Stack(
                 fit: StackFit.expand,
                 children: [
                   Image.network(
                     tvShow.backdropPath,
                     fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => Container(color: Colors.black),
+                    errorBuilder: (_, __, ___) =>
+                        Container(color: Colors.black),
                   ),
                   const DecoratedBox(
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        colors: [Colors.transparent, Colors.black87, Colors.black],
+                        colors: [
+                          Colors.transparent,
+                          Colors.black87,
+                          Colors.black,
+                        ],
                         stops: [0, 0.75, 1],
                       ),
                     ),
@@ -104,7 +112,8 @@ class _TvShowDetails extends ConsumerWidget {
                       height: 220,
                       child: Center(child: CircularProgressIndicator()),
                     ),
-                    error: (error, stack) => const Text('No se pudo cargar el reparto.'),
+                    error: (error, stack) =>
+                        const Text('No se pudo cargar el reparto.'),
                     data: (actors) => _CastList(actors: actors),
                   ),
                 ],
@@ -156,7 +165,11 @@ class _CastList extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  Text(actor.name, maxLines: 2, overflow: TextOverflow.ellipsis),
+                  Text(
+                    actor.name,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                   Text(
                     actor.character ?? '',
                     maxLines: 2,
