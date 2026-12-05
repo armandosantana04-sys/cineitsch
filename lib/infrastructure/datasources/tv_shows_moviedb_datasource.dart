@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:e301_cinemapedia/config/constants/environment.dart';
 import 'package:e301_cinemapedia/domain/datasources/tv_shows_datasource.dart';
+import 'package:e301_cinemapedia/domain/entities/trailer.dart';
 import 'package:e301_cinemapedia/domain/entities/tv_show.dart';
 import 'package:e301_cinemapedia/infrastructure/mappers/tv_show_mapper.dart';
 import 'package:e301_cinemapedia/infrastructure/models/moviedb/tv/tv_show_details.dart';
@@ -94,5 +95,11 @@ class TvShowsMoviedbDatasource extends TvShowsDatasource {
 
     final tvShowDetails = TvShowDetails.fromJson(response.data);
     return TvShowMapper.tvShowDetailsToEntity(tvShowDetails);
+  }
+
+  @override
+  Future<List<Trailer>> getTvShowTrailers(String id) async {
+    final response = await dio.get('/tv/$id/videos');
+    return Trailer.fromResponse(response.data);
   }
 }
