@@ -28,7 +28,7 @@ class SuggestionsScreen extends ConsumerWidget {
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
               child: Text(
-                'Sugerencias para ti',
+                'Sugerencias de la semana',
                 style: Theme.of(context).textTheme.headlineSmall,
               ),
             ),
@@ -59,7 +59,6 @@ class _SuggestedMoviesSection extends StatelessWidget {
           : MovieHorizontalListview(
               movies: items,
               title: 'Películas sugeridas',
-              subtitle: 'Tendencias de la semana',
             ),
       loading: () => const _SuggestionsLoader(),
       error: (error, stackTrace) => const _SuggestionsError(),
