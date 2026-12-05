@@ -66,6 +66,15 @@ class TvShowsMoviedbDatasource extends TvShowsDatasource {
     return _jsonToTvShows(response.data);
   }
 
+  @override
+  Future<List<TvShow>> getSuggestedTvShows({int page = 1}) async {
+    final response = await dio.get(
+      '/trending/tv/week',
+      queryParameters: {'page': page},
+    );
+    return _jsonToTvShows(response.data);
+  }
+
   List<TvShow> _jsonToTvShows(Map<String, dynamic> json) {
     final results = json['results'] as List;
     return results
