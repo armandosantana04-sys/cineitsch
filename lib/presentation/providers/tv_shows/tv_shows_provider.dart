@@ -17,6 +17,11 @@ final popularTvShowsProvider = FutureProvider<List<TvShow>>((ref) {
   return repository.getPopular();
 });
 
+final suggestedTvShowsProvider = FutureProvider((ref) {
+  final repository = ref.watch(tvShowsRepositoryProvider);
+  return repository.getSuggestedTvShows();
+});
+
 final topRatedTvShowsProvider = FutureProvider<List<TvShow>>((ref) {
   final repository = ref.watch(tvShowsRepositoryProvider);
   return repository.getTopRated();
