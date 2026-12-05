@@ -16,16 +16,21 @@ class ActorMoviedbDatasource extends ActorsDatasource {
     ),
   );
 
-  @override
-  Future<List<Actor>> getActorsByMovie(String movieId) async {
-    final response = await dio.get('/movie/$movieId/credits');
-
+  Future<List<Actor>> _getCast(String endpoint) async {
+    final response = await dio.get(endpoint);
     final castResponse = CreditsResponse.fromJson(response.data);
-
-    final List<Actor> actors = castResponse.cast
+    return castResponse.cast
         .map((cast) => ActorMapper.castToEntity(cast))
         .toList();
+  }
 
-    return actors;
+  @override
+  Future<List<Actor>> getActorsByMovie(String movieId) {
+    return _getCast('/movie/$movieId/credits');
+  }
+
+  @override
+  Future<List<Actor>> getActorsByTvShow(String tvShowId) {
+    return _getCast('/tv/$tvShowId/credits');
   }
 }
