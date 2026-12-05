@@ -189,6 +189,8 @@ class _SearchResultTile extends StatelessWidget {
       context.push('/movie/${result.id}');
     } else if (result.mediaType == 'tv') {
       context.push('/tv-show/${result.id}');
+    } else if (result.mediaType == 'person') {
+      context.push('/actor/${result.id}');
     }
   }
 
@@ -198,7 +200,9 @@ class _SearchResultTile extends StatelessWidget {
         ? result.profilePath
         : result.posterPath;
     final canOpen =
-        result.mediaType == 'movie' || result.mediaType == 'tv';
+        result.mediaType == 'movie' ||
+        result.mediaType == 'tv' ||
+        result.mediaType == 'person';
 
     return Material(
       color: Theme.of(context).colorScheme.surface,
