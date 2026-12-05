@@ -1,4 +1,5 @@
 import 'package:e301_cinemapedia/presentation/providers/tv_shows/tv_shows_by_genre_provider.dart';
+import 'package:e301_cinemapedia/presentation/screens/movies/categories_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
