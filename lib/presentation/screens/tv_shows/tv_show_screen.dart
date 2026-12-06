@@ -66,7 +66,7 @@ class _TvShowDetails extends ConsumerWidget {
                   Image.network(
                     tvShow.backdropPath,
                     fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) =>
+                    errorBuilder: (_, _, _) =>
                         Container(color: Colors.black),
                   ),
                   const DecoratedBox(
@@ -233,7 +233,7 @@ class _CastList extends StatelessWidget {
                             actor.profilePath,
                             width: 123,
                             fit: BoxFit.cover,
-                            errorBuilder: (_, __, ___) => Container(
+                            errorBuilder: (_, _, _) => Container(
                               width: 123,
                               color: Theme.of(context).colorScheme.surface,
                               child: const Icon(Icons.person_outline, size: 40),
