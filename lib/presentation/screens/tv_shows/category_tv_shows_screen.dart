@@ -70,7 +70,7 @@ class CategoryTvShowsScreen extends ConsumerWidget {
                               tvShow.posterPath,
                               width: double.infinity,
                               fit: BoxFit.cover,
-                              errorBuilder: (_, __, ___) => Container(
+                              errorBuilder: (_, _, _) => Container(
                                 color: Theme.of(context).colorScheme.surface,
                                 child: const Center(
                                   child: Icon(Icons.live_tv_outlined),
