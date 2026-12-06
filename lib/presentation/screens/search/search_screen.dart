@@ -134,7 +134,7 @@ class _SearchBody extends StatelessWidget {
     return ListView.separated(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
       itemCount: results.length,
-      separatorBuilder: (_, __) => const SizedBox(height: 12),
+      separatorBuilder: (_, _) => const SizedBox(height: 12),
       itemBuilder: (context, index) => _SearchResultTile(
         result: results[index],
       ),
@@ -219,7 +219,7 @@ class _SearchResultTile extends StatelessWidget {
                 width: 82,
                 height: 116,
                 fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => SizedBox(
+                errorBuilder: (_, _, _) => SizedBox(
                   width: 82,
                   height: 116,
                   child: Icon(
