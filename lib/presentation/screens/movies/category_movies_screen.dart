@@ -70,7 +70,7 @@ class CategoryMoviesScreen extends ConsumerWidget {
                               movie.posterPath,
                               width: double.infinity,
                               fit: BoxFit.cover,
-                              errorBuilder: (_, __, ___) => Container(
+                              errorBuilder: (_, _, _) => Container(
                                 color: Theme.of(context).colorScheme.surface,
                                 child: const Center(
                                   child: Icon(Icons.movie_outlined),
