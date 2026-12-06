@@ -43,8 +43,21 @@ class FirebaseTvFavoritesDatasource extends TvFavoritesDatasource {
 
   @override
   Stream<List<TvShow>> watchFavorites() {
-    return _favoritesCollection.snapshots().map((snapshot) {
-      return snapshot.docs.map((doc) => _mapToTvShow(doc.data())).toList();
+    return auth.authStateChanges().asyncExpand((user) {
+      if (user == null) {
+        return Stream.value(<TvShow>[]);
+      }
+
+      final favoritesCollection = firestore
+          .collection('users')
+          .doc(user.uid)
+          .collection('tv_favorites');
+
+      return favoritesCollection.snapshots().map((snapshot) {
+        return snapshot.docs
+            .map((doc) => _mapToTvShow(doc.data()))
+            .toList();
+      });
     });
   }
 
