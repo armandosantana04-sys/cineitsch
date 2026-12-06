@@ -167,7 +167,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                           return 'Ingresa un correo válido.';
                         }
                         return null;
-                      },,
+                      },
                     ),
                     const SizedBox(height: 15),
                     TextFormField(
