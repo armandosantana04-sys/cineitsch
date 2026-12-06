@@ -43,7 +43,7 @@ class TrailerSection extends ConsumerWidget {
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 itemCount: trailers.length,
-                separatorBuilder: (_, __) => const SizedBox(width: 12),
+                separatorBuilder: (_, _) => const SizedBox(width: 12),
                 itemBuilder: (context, index) {
                   final trailer = trailers[index];
                   return SizedBox(
@@ -57,7 +57,7 @@ class TrailerSection extends ConsumerWidget {
                             child: Image.network(
                               'https://img.youtube.com/vi/${trailer.key}/hqdefault.jpg',
                               fit: BoxFit.cover,
-                              errorBuilder: (_, __, ___) => const Center(
+                              errorBuilder: (_, _, _) => const Center(
                                 child: Icon(Icons.movie_outlined, size: 40),
                               ),
                             ),
