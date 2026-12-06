@@ -87,7 +87,7 @@ class _MovieDetail extends ConsumerWidget {
                   child: Image.network(
                     movie.posterPath,
                     fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => Container(
+                    errorBuilder: (_, _, _) => Container(
                       color: Theme.of(context).colorScheme.surface,
                       child: const Icon(Icons.movie_outlined),
                     ),
@@ -254,7 +254,7 @@ class _ActorsByMovie extends ConsumerWidget {
                             height: 180,
                             width: 135,
                             fit: BoxFit.cover,
-                            errorBuilder: (_, __, ___) => Container(
+                            errorBuilder: (_, _, _) => Container(
                               height: 180,
                               width: 135,
                               color: Theme.of(context).colorScheme.surface,
@@ -317,7 +317,7 @@ class _CustomSliverAppBar extends StatelessWidget {
               child: Image.network(
                 movie.backdropPath,
                 fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => Container(color: Colors.black),
+                errorBuilder: (_, _, _) => Container(color: Colors.black),
               ),
             ),
             const SizedBox.expand(
