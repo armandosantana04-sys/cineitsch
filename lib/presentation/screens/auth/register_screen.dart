@@ -67,24 +67,25 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(content: Text(message)));
   }
+
   Future<void> _openLegalPage(String url) async {
-  final uri = Uri.parse(url);
+    final uri = Uri.parse(url);
 
-  try {
-    final opened = await launchUrl(
-      uri,
-      mode: LaunchMode.externalApplication,
-    );
+    try {
+      final opened = await launchUrl(
+        uri,
+        mode: LaunchMode.externalApplication,
+      );
 
-    if (!opened && mounted) {
-      _showMessage('No se pudo abrir el enlace.');
-    }
-  } catch (_) {
-    if (mounted) {
-      _showMessage('Ocurrió un error al abrir la página.');
+      if (!opened && mounted) {
+        _showMessage('No se pudo abrir el enlace.');
+      }
+    } catch (_) {
+      if (mounted) {
+        _showMessage('Ocurrió un error al abrir la página.');
+      }
     }
   }
-}
 
   @override
   Widget build(BuildContext context) {
@@ -164,147 +165,6 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                           r'^[^@\s]+@[^@\s]+\.[^@\s]+$',
                         );
                         if (!emailPattern.hasMatch(value.trim())) {
-                          return 'Ingresa un correo válido.';
-                        }
-                        return null;
-                      },
-                    ),
-                    const SizedBox(height: 15),
-                    TextFormField(
-                      controller: _passwordController,
-                      obscureText: _obscurePassword,
-                      textInputAction: TextInputAction.next,
-                      decoration: _decoration('Contraseña', Icons.lock_outline)
-                          .copyWith(
-                            suffixIcon: IconButton(
-                              onPressed: () => setState(
-                                () => _obscurePassword = !_obscurePassword,
-                              ),
-                              icon: Icon(
-                                _obscurePassword
-                                    ? Icons.visibility_outlined
-                                    : Icons.visibility_off_outlined,
-                              ),
-                            ),
-                          ),
-                      validator: (value) => value == null || value.length < 6
-                          ? 'Usa al menos 6 caracteres.'
-                          : null,
-                    ),
-                    const SizedBox(height: 15),
-                    TextFormField(
-                      controller: _confirmPasswordController,
-                      obscureText: _obscurePassword,
-                      textInputAction: TextInputAction.done,
-                      onFieldSubmitted: (_) => _register(),
-                      decoration: _decoration(
-                        'Confirmar contraseña',
-                        Icons.lock_reset_outlined,
-                      ),
-                      validator: (value) => value != _passwordController.text
-                          ? 'Las contraseñas no coinciden.'
-                          : null,
-                    ),
-                    const SizedBox(height: 26),
-                    SizedBox(
-                      height: 54,
-                      child: FilledButton(
-                        onPressed: _isLoading ? null : _register,
-                        child: _isLoading
-                            ? const SizedBox(
-                                width: 22,
-                                height: 22,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                  color: Colors.white,
-                                ),
-                              )
-                            : const Text('Crear cuenta'),
-                      ),
-                    ),
-                    const SizedBox(height: 18),
-
-                    Text.rich(
-                      TextSpan(
-                        style: Theme.of(context).textTheme.bodySmall,
-                        children: [
-                          const TextSpan(
-                            text: 'Al crear una cuenta, aceptas nuestros ',
-                          ),
-                          WidgetSpan(
-                            alignment: PlaceholderAlignment.middle,
-                            child: GestureDetector(
-                              onTap: () => _openLegalPage(
-                                'https://armandosantana04-sys.github.io/cineitsch-legal/terminos.html',
-                              ),
-                              child: const Text(
-                                'Términos y condiciones',
-                                style: TextStyle(
-                                  color: AppTheme.accent,
-                                  decoration: TextDecoration.underline,
-                                ),
-                              ),
-                            ),
-                          ),
-                          const TextSpan(text: ' y reconoces nuestra '),
-                          WidgetSpan(
-                            alignment: PlaceholderAlignment.middle,
-                            child: GestureDetector(
-                              onTap: () => _openLegalPage(
-                                'https://armandosantana04-sys.github.io/cineitsch-legal/privacidad.html',
-                              ),
-                              child: const Text(
-                                'Política de privacidad',
-                                style: TextStyle(
-                                  color: AppTheme.accent,
-                                  decoration: TextDecoration.underline,
-                                ),
-                              ),
-                            ),
-                          ),
-                          const TextSpan(text: '.'),
-                        ],
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-
-                    const SizedBox(height: 18),
-
-                    TextButton(
-                      onPressed: () => context.go('/auth'),
-                      child: const Text('Ya tengo una cuenta · Iniciar sesión'),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  InputDecoration _decoration(String label, IconData icon) {
-    return InputDecoration(
-      labelText: label,
-      prefixIcon: Icon(icon),
-      filled: true,
-      fillColor: AppTheme.surface,
-      border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.10)),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: AppTheme.accent, width: 1.5),
-      ),
-    );
-  }
-}
-,
-                        );
-                        if (!emailPattern.hasMatch(email)) {
                           return 'Ingresa un correo válido.';
                         }
                         return null;
