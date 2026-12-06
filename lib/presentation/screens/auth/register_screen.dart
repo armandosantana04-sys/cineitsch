@@ -158,13 +158,16 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                       ),
                       validator: (value) {
                         if (value == null || value.trim().isEmpty) {
-                            return 'Ingresa tu correo.';
-                          }
-                        final email = value.trim();
+                          return 'Ingresa tu correo.';
+                        }
                         final emailPattern = RegExp(
-                          r'^[^@\\s]+@[^@\\s]+\\.[^@\\s]+
+                          r'^[^@\s]+@[^@\s]+\.[^@\s]+$',
+                        );
+                        if (!emailPattern.hasMatch(value.trim())) {
+                          return 'Ingresa un correo válido.';
+                        }
                         return null;
-                      },
+                      },,
                     ),
                     const SizedBox(height: 15),
                     TextFormField(
