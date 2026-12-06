@@ -16,7 +16,7 @@ class FirebaseCommentsDatasource extends CommentsDatasource {
     required String mediaType,
     required int mediaId,
   }) {
-    final contentKey = '${mediaType}_${mediaId}';
+    final contentKey = '$mediaType\_$mediaId';
     return firestore
         .collection('content_comments')
         .doc(contentKey)
