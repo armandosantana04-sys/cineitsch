@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:e301_cinemapedia/domain/datasources/favorites_datasource.dart';
@@ -38,25 +40,72 @@ class FirebaseFavoritesDatasource extends FavoritesDatasource {
     );
   }
 
-@override
-Stream<List<Movie>> watchFavorites() {
-  return auth.authStateChanges().asyncExpand((user) {
-    if (user == null) {
-      return Stream.value(<Movie>[]);
-    }
+  @override
+  Stream<List<Movie>> watchFavorites() {
+    late final StreamController<List<Movie>> controller;
+    StreamSubscription<User?>? authSubscription;
+    StreamSubscription<QuerySnapshot<Map<String, dynamic>>>?
+        favoritesSubscription;
+    var sessionVersion = 0;
 
-    final favoritesCollection = firestore
-        .collection('users')
-        .doc(user.uid)
-        .collection('favorites');
+    controller = StreamController<List<Movie>(
+      onListen: () {
+        authSubscription = auth.authStateChanges().listen(
+          (user) async {
+            final currentVersion = ++sessionVersion;
 
-    return favoritesCollection.snapshots().map((snapshot) {
-      return snapshot.docs
-          .map((doc) => _mapToMovie(doc.data()))
-          .toList();
-    });
-  });
-}
+            await favoritesSubscription?.cancel();
+
+            // Ignore an older session event if a newer one arrived meanwhile.
+            if (currentVersion != sessionVersion || controller.isClosed) {
+              return;
+            }
+
+            if (user == null) {
+              controller.add(<Movie>[]);
+              return;
+            }
+
+            final collection = firestore
+                .collection('users')
+                .doc(user.uid)
+                .collection('favorites');
+
+            favoritesSubscription = collection.snapshots().listen(
+              (snapshot) {
+                if (currentVersion != sessionVersion || controller.isClosed) {
+                  return;
+                }
+
+                controller.add(
+                  snapshot.docs
+                      .map((doc) => _mapToMovie(doc.data()))
+                      .toList(),
+                );
+              },
+              onError: (Object error, StackTrace stackTrace) {
+                if (currentVersion == sessionVersion && !controller.isClosed) {
+                  controller.addError(error, stackTrace);
+                }
+              },
+            );
+          },
+          onError: (Object error, StackTrace stackTrace) {
+            if (!controller.isClosed) {
+              controller.addError(error, stackTrace);
+            }
+          },
+        );
+      },
+      onCancel: () async {
+        sessionVersion++;
+        await authSubscription?.cancel();
+        await favoritesSubscription?.cancel();
+      },
+    );
+
+    return controller.stream;
+  }
 
   @override
   Future<void> addFavorite(Movie movie) async {

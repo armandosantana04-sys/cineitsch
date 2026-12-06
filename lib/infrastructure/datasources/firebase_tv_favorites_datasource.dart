@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:e301_cinemapedia/domain/datasources/tv_favorites_datasource.dart';
@@ -43,22 +45,69 @@ class FirebaseTvFavoritesDatasource extends TvFavoritesDatasource {
 
   @override
   Stream<List<TvShow>> watchFavorites() {
-    return auth.authStateChanges().asyncExpand((user) {
-      if (user == null) {
-        return Stream.value(<TvShow>[]);
-      }
+    late final StreamController<List<TvShow>> controller;
+    StreamSubscription<User?>? authSubscription;
+    StreamSubscription<QuerySnapshot<Map<String, dynamic>>>?
+        favoritesSubscription;
+    var sessionVersion = 0;
 
-      final favoritesCollection = firestore
-          .collection('users')
-          .doc(user.uid)
-          .collection('tv_favorites');
+    controller = StreamController<List<TvShow>>(
+      onListen: () {
+        authSubscription = auth.authStateChanges().listen(
+          (user) async {
+            final currentVersion = ++sessionVersion;
 
-      return favoritesCollection.snapshots().map((snapshot) {
-        return snapshot.docs
-            .map((doc) => _mapToTvShow(doc.data()))
-            .toList();
-      });
-    });
+            await favoritesSubscription?.cancel();
+
+            // Ignore an older session event if a newer one arrived meanwhile.
+            if (currentVersion != sessionVersion || controller.isClosed) {
+              return;
+            }
+
+            if (user == null) {
+              controller.add(<TvShow>[]);
+              return;
+            }
+
+            final collection = firestore
+                .collection('users')
+                .doc(user.uid)
+                .collection('tv_favorites');
+
+            favoritesSubscription = collection.snapshots().listen(
+              (snapshot) {
+                if (currentVersion != sessionVersion || controller.isClosed) {
+                  return;
+                }
+
+                controller.add(
+                  snapshot.docs
+                      .map((doc) => _mapToTvShow(doc.data()))
+                      .toList(),
+                );
+              },
+              onError: (Object error, StackTrace stackTrace) {
+                if (currentVersion == sessionVersion && !controller.isClosed) {
+                  controller.addError(error, stackTrace);
+                }
+              },
+            );
+          },
+          onError: (Object error, StackTrace stackTrace) {
+            if (!controller.isClosed) {
+              controller.addError(error, stackTrace);
+            }
+          },
+        );
+      },
+      onCancel: () async {
+        sessionVersion++;
+        await authSubscription?.cancel();
+        await favoritesSubscription?.cancel();
+      },
+    );
+
+    return controller.stream;
   }
 
   @override
