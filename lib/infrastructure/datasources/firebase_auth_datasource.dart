@@ -1,3 +1,4 @@
+
 import 'package:e301_cinemapedia/domain/entities/auth_user.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
@@ -20,7 +21,10 @@ class FirebaseAuthDatasource {
     );
   }
 
-  Future<void> signIn({required String email, required String password}) async {
+  Future<void> signIn({
+    required String email,
+    required String password,
+  }) async {
     await _firebaseAuth.signInWithEmailAndPassword(
       email: email.trim(),
       password: password,
@@ -42,6 +46,31 @@ class FirebaseAuthDatasource {
 
   Future<void> sendPasswordResetEmail(String email) {
     return _firebaseAuth.sendPasswordResetEmail(email: email.trim());
+  }
+
+  Future<void> reauthenticate(String password) async {
+    final user = _firebaseAuth.currentUser;
+
+    if (user == null || user.email == null) {
+      throw Exception('No hay un usuario autenticado con correo electrónico.');
+    }
+
+    final credential = EmailAuthProvider.credential(
+      email: user.email!,
+      password: password,
+    );
+
+    await user.reauthenticateWithCredential(credential);
+  }
+
+  Future<void> deleteAccount() async {
+    final user = _firebaseAuth.currentUser;
+
+    if (user == null) {
+      throw Exception('No hay un usuario autenticado.');
+    }
+
+    await user.delete();
   }
 
   Future<void> signOut() => _firebaseAuth.signOut();

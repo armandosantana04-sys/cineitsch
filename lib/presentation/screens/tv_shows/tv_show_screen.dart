@@ -42,8 +42,8 @@ class _TvShowDetails extends ConsumerWidget {
     final textStyle = Theme.of(context).textTheme;
     final castAsync = ref.watch(tvShowCastProvider(tvShow.id.toString()));
     final favoritesAsync = ref.watch(tvFavoritesProvider);
-    final isFavorite = favoritesAsync.value
-            ?.any((favorite) => favorite.id == tvShow.id) ??
+    final isFavorite =
+        favoritesAsync.value?.any((favorite) => favorite.id == tvShow.id) ??
         false;
 
     return Scaffold(
@@ -106,8 +106,9 @@ class _TvShowDetails extends ConsumerWidget {
                             ? null
                             : () async {
                                 try {
-                                  final repository =
-                                      ref.read(tvFavoritesRepositoryProvider);
+                                  final repository = ref.read(
+                                    tvFavoritesRepositoryProvider,
+                                  );
                                   if (isFavorite) {
                                     await repository.removeFavorite(tvShow.id);
                                   } else {
@@ -125,13 +126,16 @@ class _TvShowDetails extends ConsumerWidget {
                                       duration: const Duration(seconds: 2),
                                     ),
                                   );
-                                } catch (_) {
+                                } catch (e, stackTrace) {
+                                  debugPrint('ERROR AL ACTUALIZAR FAVORITOS DE PELÍCULAS: $e');
+                                  debugPrintStack(stackTrace: stackTrace);
+
                                   if (!context.mounted) return;
+
                                   ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
-                                      content: Text(
-                                        'No se pudo actualizar tus favoritos.',
-                                      ),
+                                    SnackBar(
+                                      content: Text('Error: $e'),
+                                      duration: const Duration(seconds: 4),
                                     ),
                                   );
                                 }
@@ -219,38 +223,38 @@ class _CastList extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.only(right: 12),
                 child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(16),
-                      child: FadeInRight(
-                        child: Image.network(
-                          actor.profilePath,
-                          width: 123,
-                          fit: BoxFit.cover,
-                          errorBuilder: (_, __, ___) => Container(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(16),
+                        child: FadeInRight(
+                          child: Image.network(
+                            actor.profilePath,
                             width: 123,
-                            color: Theme.of(context).colorScheme.surface,
-                            child: const Icon(Icons.person_outline, size: 40),
+                            fit: BoxFit.cover,
+                            errorBuilder: (_, __, ___) => Container(
+                              width: 123,
+                              color: Theme.of(context).colorScheme.surface,
+                              child: const Icon(Icons.person_outline, size: 40),
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    actor.name,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  Text(
-                    actor.character ?? '',
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                ],
+                    const SizedBox(height: 8),
+                    Text(
+                      actor.name,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    Text(
+                      actor.character ?? '',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ],
                 ),
               ),
             ),

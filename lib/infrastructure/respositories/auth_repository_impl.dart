@@ -28,6 +28,15 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<void> sendPasswordResetEmail(String email) {
     return _datasource.sendPasswordResetEmail(email);
   }
+    @override
+  Future<void> reauthenticate(String password) {
+    return _datasource.reauthenticate(password);
+  }
+
+  @override
+  Future<void> deleteAccount() {
+    return _datasource.deleteAccount();
+  }
 
   @override
   Future<void> signOut() => _datasource.signOut();

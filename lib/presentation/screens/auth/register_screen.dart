@@ -1,3 +1,4 @@
+import 'package:url_launcher/url_launcher.dart';
 import 'package:e301_cinemapedia/config/theme/app_theme.dart';
 import 'package:e301_cinemapedia/presentation/providers/auth/auth_provider.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -66,6 +67,24 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(content: Text(message)));
   }
+  Future<void> _openLegalPage(String url) async {
+  final uri = Uri.parse(url);
+
+  try {
+    final opened = await launchUrl(
+      uri,
+      mode: LaunchMode.externalApplication,
+    );
+
+    if (!opened && mounted) {
+      _showMessage('No se pudo abrir el enlace.');
+    }
+  } catch (_) {
+    if (mounted) {
+      _showMessage('Ocurrió un error al abrir la página.');
+    }
+  }
+}
 
   @override
   Widget build(BuildContext context) {
@@ -199,6 +218,53 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                       ),
                     ),
                     const SizedBox(height: 18),
+
+                    Text.rich(
+                      TextSpan(
+                        style: Theme.of(context).textTheme.bodySmall,
+                        children: [
+                          const TextSpan(
+                            text: 'Al crear una cuenta, aceptas nuestros ',
+                          ),
+                          WidgetSpan(
+                            alignment: PlaceholderAlignment.middle,
+                            child: GestureDetector(
+                              onTap: () => _openLegalPage(
+                                'https://armandosantana04-sys.github.io/cineitsch-legal/terminos.html',
+                              ),
+                              child: const Text(
+                                'Términos y condiciones',
+                                style: TextStyle(
+                                  color: AppTheme.accent,
+                                  decoration: TextDecoration.underline,
+                                ),
+                              ),
+                            ),
+                          ),
+                          const TextSpan(text: ' y reconoces nuestra '),
+                          WidgetSpan(
+                            alignment: PlaceholderAlignment.middle,
+                            child: GestureDetector(
+                              onTap: () => _openLegalPage(
+                                'https://armandosantana04-sys.github.io/cineitsch-legal/privacidad.html',
+                              ),
+                              child: const Text(
+                                'Política de privacidad',
+                                style: TextStyle(
+                                  color: AppTheme.accent,
+                                  decoration: TextDecoration.underline,
+                                ),
+                              ),
+                            ),
+                          ),
+                          const TextSpan(text: '.'),
+                        ],
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+
+                    const SizedBox(height: 18),
+
                     TextButton(
                       onPressed: () => context.go('/auth'),
                       child: const Text('Ya tengo una cuenta · Iniciar sesión'),

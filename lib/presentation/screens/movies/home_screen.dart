@@ -53,11 +53,7 @@ class _HomeViewState extends ConsumerState<_HomeView> {
 
     return CustomScrollView(
       slivers: [
-        SliverAppBar(
-          floating: true,
-          flexibleSpace: FlexibleSpaceBar(title: CustomAppbar()),
-          expandedHeight: 130,
-        ),
+        SliverToBoxAdapter(child: CustomAppbar()),
         SliverList(
           delegate: SliverChildBuilderDelegate((context, index) {
             return Column(

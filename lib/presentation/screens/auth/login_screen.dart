@@ -1,3 +1,4 @@
+import 'package:url_launcher/url_launcher.dart';
 import 'package:e301_cinemapedia/config/theme/app_theme.dart';
 import 'package:e301_cinemapedia/presentation/providers/auth/auth_provider.dart';
 import 'package:flutter/material.dart';
@@ -71,6 +72,24 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(content: Text(message)));
   }
+  Future<void> _openLegalPage(String url) async {
+  final uri = Uri.parse(url);
+
+  try {
+    final opened = await launchUrl(
+      uri,
+      mode: LaunchMode.externalApplication,
+    );
+
+    if (!opened && mounted) {
+      _showMessage('No se pudo abrir el enlace.');
+    }
+  } catch (_) {
+    if (mounted) {
+      _showMessage('Ocurrió un error al abrir la página.');
+    }
+  }
+}
 
   String _authErrorMessage(String code) {
     switch (code) {
@@ -234,6 +253,29 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         ),
                       ],
                     ),
+                    const SizedBox(height: 16),
+
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    children: [
+                      TextButton(
+                        onPressed: () => _openLegalPage(
+                          'https://armandosantana04-sys.github.io/cineitsch-legal/privacidad.html',
+                        ),
+                        child: const Text('Política de privacidad'),
+                      ),
+                      Text(
+                        '•',
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
+                      TextButton(
+                        onPressed: () => _openLegalPage(
+                          'https://armandosantana04-sys.github.io/cineitsch-legal/terminos.html',
+                        ),
+                        child: const Text('Términos y condiciones'),
+                      ),
+                    ],
+                  ),
                   ],
                 ),
               ),

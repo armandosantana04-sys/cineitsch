@@ -19,10 +19,8 @@ class SuggestionsScreen extends ConsumerWidget {
     return Scaffold(
       body: CustomScrollView(
         slivers: [
-          SliverAppBar(
-            floating: true,
-            flexibleSpace: const FlexibleSpaceBar(title: CustomAppbar()),
-            expandedHeight: 130,
+          SliverToBoxAdapter(
+            child: CustomAppbar(),
           ),
           SliverToBoxAdapter(
             child: Padding(

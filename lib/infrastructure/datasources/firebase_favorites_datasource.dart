@@ -38,12 +38,25 @@ class FirebaseFavoritesDatasource extends FavoritesDatasource {
     );
   }
 
-  @override
-  Stream<List<Movie>> watchFavorites() {
-    return _favoritesCollection.snapshots().map((snapshot) {
-      return snapshot.docs.map((doc) => _mapToMovie(doc.data())).toList();
+@override
+Stream<List<Movie>> watchFavorites() {
+  return auth.authStateChanges().asyncExpand((user) {
+    if (user == null) {
+      return Stream.value(<Movie>[]);
+    }
+
+    final favoritesCollection = firestore
+        .collection('users')
+        .doc(user.uid)
+        .collection('favorites');
+
+    return favoritesCollection.snapshots().map((snapshot) {
+      return snapshot.docs
+          .map((doc) => _mapToMovie(doc.data()))
+          .toList();
     });
-  }
+  });
+}
 
   @override
   Future<void> addFavorite(Movie movie) async {

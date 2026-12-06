@@ -1,5 +1,5 @@
 import 'dart:async';
-
+import 'package:flutter/foundation.dart';
 import 'package:e301_cinemapedia/domain/entities/movie.dart';
 import 'package:e301_cinemapedia/domain/repositories/favorites_repository.dart';
 import 'package:e301_cinemapedia/presentation/providers/favorites/favorites_repository_provider.dart';
@@ -61,9 +61,11 @@ class FavoritesNotifier extends StateNotifier<List<Movie>> {
           _firstSnapshot.complete();
         }
       },
-      onError: (Object error) {
-        _loadError = error;
+            onError: (Object error, StackTrace stackTrace) {
+        debugPrint('ERROR REAL AL CARGAR FAVORITOS: $error');
+        debugPrintStack(stackTrace: stackTrace);
 
+        _loadError = error;
         onLoadingChanged(false);
         onErrorChanged('No se pudieron cargar los favoritos.');
 

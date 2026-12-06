@@ -5,6 +5,7 @@ import 'package:e301_cinemapedia/infrastructure/datasources/firebase_tv_favorite
 import 'package:e301_cinemapedia/infrastructure/respositories/tv_favorites_repository_impl.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:e301_cinemapedia/presentation/providers/auth/auth_provider.dart';
 
 final tvFavoritesRepositoryProvider = Provider<TvFavoritesRepository>((ref) {
   final datasource = FirebaseTvFavoritesDatasource(
@@ -16,5 +17,8 @@ final tvFavoritesRepositoryProvider = Provider<TvFavoritesRepository>((ref) {
 });
 
 final tvFavoritesProvider = StreamProvider<List<TvShow>>((ref) {
+  // Reconstruir la consulta cuando cambie el usuario autenticado.
+  ref.watch(authStateProvider);
+
   return ref.watch(tvFavoritesRepositoryProvider).watchFavorites();
 });

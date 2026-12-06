@@ -7,6 +7,25 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:674571350446:android:499ed11a45c14c3a24583f",
+        "android_client_info": {
+          "package_name": "com.armandosantana04.cineitsch"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCcHkENEkkFfuky4kqGLb5_PAa7JYRhMec"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:674571350446:android:8811cfee9197b33a24583f",
         "android_client_info": {
           "package_name": "com.example.e301_cinemapedia"

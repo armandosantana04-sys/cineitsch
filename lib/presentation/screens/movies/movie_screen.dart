@@ -132,15 +132,16 @@ class _MovieDetail extends ConsumerWidget {
                                   duration: const Duration(seconds: 2),
                                 ),
                               );
-                            } catch (e) {
+                            } catch (e, stackTrace) {
+                              debugPrint('ERROR AL ACTUALIZAR FAVORITOS DE PELÍCULAS: $e');
+                              debugPrintStack(stackTrace: stackTrace);
+
                               if (!context.mounted) return;
 
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text(
-                                    'No se pudo actualizar tus favoritos.',
-                                  ),
-                                  duration: Duration(seconds: 2),
+                                SnackBar(
+                                  content: Text('Error: $e'),
+                                  duration: const Duration(seconds: 4),
                                 ),
                               );
                             }
@@ -231,53 +232,57 @@ class _ActorsByMovie extends ConsumerWidget {
         SizedBox(
           height: 300,
           child: ListView.builder(
-        scrollDirection: Axis.horizontal,
-        itemCount: actors.length,
-        itemBuilder: (context, index) {
-          final actor = actors[index];
+            scrollDirection: Axis.horizontal,
+            itemCount: actors.length,
+            itemBuilder: (context, index) {
+              final actor = actors[index];
 
-          return InkWell(
-            onTap: () => context.push('/actor/${actor.id}'),
-            borderRadius: BorderRadius.circular(20),
-            child: Container(
-              padding: const EdgeInsets.all(8.0),
-              width: 135,
-              child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                FadeInRight(
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(20),
-                    child: Image.network(
-                      actor.profilePath,
-                      height: 180,
-                      width: 135,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => Container(
-                        height: 180,
-                        width: 135,
-                        color: Theme.of(context).colorScheme.surface,
-                        child: const Icon(Icons.person_outline_rounded),
+              return InkWell(
+                onTap: () => context.push('/actor/${actor.id}'),
+                borderRadius: BorderRadius.circular(20),
+                child: Container(
+                  padding: const EdgeInsets.all(8.0),
+                  width: 135,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      FadeInRight(
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(20),
+                          child: Image.network(
+                            actor.profilePath,
+                            height: 180,
+                            width: 135,
+                            fit: BoxFit.cover,
+                            errorBuilder: (_, __, ___) => Container(
+                              height: 180,
+                              width: 135,
+                              color: Theme.of(context).colorScheme.surface,
+                              child: const Icon(Icons.person_outline_rounded),
+                            ),
+                          ),
+                        ),
                       ),
-                    ),
+                      const SizedBox(height: 5),
+                      Text(
+                        actor.name,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      Text(
+                        actor.character ?? '',
+                        maxLines: 2,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                const SizedBox(height: 5),
-                Text(actor.name, maxLines: 2, overflow: TextOverflow.ellipsis),
-                Text(
-                  actor.character ?? '',
-                  maxLines: 2,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.bold,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-              ],
-              ),
-            ),
-          );
-        },
-      ),
+              );
+            },
+          ),
         ),
       ],
     );

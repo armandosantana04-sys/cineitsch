@@ -1,8 +1,8 @@
-import 'package:e301_cinemapedia/domain/entities/tv_show.dart';
 import 'package:e301_cinemapedia/presentation/providers/tv_shows/tv_shows_provider.dart';
 import 'package:e301_cinemapedia/presentation/widgets/widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:e301_cinemapedia/domain/entities/tv_show.dart';
 
 class TvShowsScreen extends ConsumerWidget {
   static const name = 'tv-shows-screen';
@@ -19,11 +19,7 @@ class TvShowsScreen extends ConsumerWidget {
     return Scaffold(
       body: CustomScrollView(
         slivers: [
-          SliverAppBar(
-            floating: true,
-            flexibleSpace: const FlexibleSpaceBar(title: CustomAppbar()),
-            expandedHeight: 130,
-          ),
+          SliverToBoxAdapter(child: CustomAppbar()),
           SliverList(
             delegate: SliverChildListDelegate([
               _TvShowSection(
@@ -70,11 +66,11 @@ class _TvShowSection extends StatelessWidget {
         title: title,
         subtitle: subtitle,
       ),
-      loading: () => const SizedBox(
+      loading: () => SizedBox(
         height: 350,
         child: Center(child: CircularProgressIndicator()),
       ),
-      error: (error, stackTrace) => const SizedBox(
+      error: (error, stackTrace) => SizedBox(
         height: 120,
         child: Center(child: Text('No se pudieron cargar las series')),
       ),
