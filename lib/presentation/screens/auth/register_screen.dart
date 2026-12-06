@@ -157,10 +157,12 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                         Icons.email_outlined,
                       ),
                       validator: (value) {
-                        if (value == null || value.trim().isEmpty)
-                          return 'Ingresa tu correo.';
-                        if (!value.contains('@'))
-                          return 'Ingresa un correo válido.';
+                        if (value == null || value.trim().isEmpty) {
+                            return 'Ingresa tu correo.';
+                          }
+                        if (!value.contains('@')) {
+                            return 'Ingresa un correo válido.';
+                          }
                         return null;
                       },
                     ),
