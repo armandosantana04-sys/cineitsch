@@ -1,4 +1,3 @@
-
 import 'package:e301_cinemapedia/domain/entities/auth_user.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
@@ -41,7 +40,22 @@ class FirebaseAuthDatasource {
       password: password,
     );
 
-    await credential.user?.updateDisplayName(name.trim());
+    final user = credential.user;
+    if (user == null) {
+      throw StateError('Firebase no devolvió el usuario recién creado.');
+    }
+
+    try {
+      await user.updateDisplayName(name.trim());
+    } catch (_) {
+      // Evita dejar una cuenta incompleta si no se pudo guardar el nombre.
+      try {
+        await user.delete();
+      } catch (_) {
+        // Conserva el error original para que la pantalla informe el fallo.
+      }
+      rethrow;
+    }
   }
 
   Future<void> sendPasswordResetEmail(String email) {
