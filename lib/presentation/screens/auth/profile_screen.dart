@@ -83,7 +83,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       appBar: AppBar(title: const Text('Mi cuenta')),
       body: authState.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, __) =>
+        error: (_, _) =>
             const Center(child: Text('No se pudo cargar la cuenta.')),
         data: (user) => Center(
           child: SingleChildScrollView(
