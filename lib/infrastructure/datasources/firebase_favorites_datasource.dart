@@ -48,7 +48,7 @@ class FirebaseFavoritesDatasource extends FavoritesDatasource {
         favoritesSubscription;
     var sessionVersion = 0;
 
-    controller = StreamController<List<Movie>(
+    controller = StreamController<List<Movie>>(
       onListen: () {
         authSubscription = auth.authStateChanges().listen(
           (user) async {
